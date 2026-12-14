@@ -2,24 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />
+  <meta name="referrer" content="no-referrer" />
   <title>Amit &amp; Pragati — Wedding Invitation | February 2027</title>
   <meta name="description" content="Smt. Rajmesh Devi &amp; Sh. Praveen Yadav cordially invite you to celebrate the wedding of Amit Yadav &amp; Pragati Yadav — February 19, 20 &amp; 21, 2027." />
   <link rel="icon" type="image/jpeg" href="img/monogram_ap.jpg" />
 
-  <!-- Open Graph / WhatsApp Rich Link Preview -->
+  <!-- Open Graph / WhatsApp Rich Link Preview (?v=2 busts cached thumbnail) -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://amitgomi.in/AmitWedsPragati/" />
   <meta property="og:title" content="Amit &amp; Pragati — Wedding Invitation" />
   <meta property="og:description" content="With the blessings of Lord Ganesha, Smt. Rajmesh Devi &amp; Sh. Praveen Yadav cordially invite you to celebrate the wedding of Amit Yadav &amp; Pragati Yadav • 19, 20 &amp; 21 Feb 2027" />
-  <meta property="og:image" content="https://amitgomi.in/AmitWedsPragati/og_preview.jpg" />
+  <meta property="og:image" content="https://amitgomi.in/AmitWedsPragati/og_preview.jpg?v=2" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Amit &amp; Pragati — Wedding Invitation" />
   <meta name="twitter:description" content="Sunday, 21st February 2027 • Mahendragarh &amp; Gurugram • #AmitWedsPragati" />
-  <meta name="twitter:image" content="https://amitgomi.in/AmitWedsPragati/og_preview.jpg" />
+  <meta name="twitter:image" content="https://amitgomi.in/AmitWedsPragati/og_preview.jpg?v=2" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,7 +57,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top 2px Shimmering Antique-Gold Reading Progress Bar */
+    /* Top 2.5px Shimmering Antique-Gold Reading Progress Bar */
     .scroll-progress {
       position: fixed;
       top: 0;
@@ -75,131 +77,305 @@
       z-index: 10;
     }
 
-    /* Wax-Seal Envelope Overlay */
+    /* =====================================================================
+       Luxury 3D Wax-Seal Envelope Gate
+       ===================================================================== */
     .envelope-gate {
       position: fixed;
       inset: 0;
+      min-height: 100dvh;
       z-index: 60;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      background: radial-gradient(circle at 50% 42%, #fffcf8 0%, #f6ebe6 58%, #ebd9d4 100%);
-      transition: opacity 0.9s ease, visibility 0.9s ease;
+      padding: 24px 20px;
+      background: radial-gradient(circle at 50% 42%, #fffcf8 0%, #f7ede7 56%, #ebd9d4 100%);
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+    .envelope-gate::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(195, 152, 75, 0.32);
+      pointer-events: none;
+    }
+    .envelope-gate::after {
+      content: "";
+      position: absolute;
+      inset: 20px;
+      border: 1px solid rgba(195, 152, 75, 0.16);
+      pointer-events: none;
     }
     .envelope-gate.opened {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
+
+    .gate-header {
+      text-align: center;
+      margin-bottom: 26px;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .envelope-gate.unfolding .gate-header,
+    .envelope-gate.unfolding .gate-footer {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    .gate-guest {
+      display: none;
+      font-size: 20px;
+      font-style: italic;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+    .gate-guest.show { display: block; }
     .gate-kicker {
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.34em;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.30em;
       text-transform: uppercase;
       color: var(--rose);
       margin-bottom: 6px;
     }
+    .gate-subline {
+      font-size: 22px;
+      font-style: italic;
+      color: var(--ink);
+      margin-bottom: 2px;
+      line-height: 1.25;
+    }
     .gate-title {
       font-family: 'Parisienne', 'Cormorant Garamond', cursive;
-      font-size: clamp(42px, 11vw, 62px);
+      font-size: clamp(44px, 11.5vw, 62px);
       font-weight: 400;
-      line-height: 1.24;
-      padding: 0 12px 4px;
+      line-height: 1.22;
+      padding: 0 10px 2px;
       background: linear-gradient(120deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 24px;
-      text-align: center;
     }
 
-    .env-box {
+    /* 3D Layered Stationery Envelope */
+    .env-stage {
       position: relative;
       width: min(350px, 86vw);
-      aspect-ratio: 1.46 / 1;
-      border-radius: 12px;
-      background: linear-gradient(160deg, #f9f1ee, #efe0dc);
-      border: 1.5px solid rgba(195, 152, 75, 0.55);
-      box-shadow: 0 22px 50px rgba(74, 42, 41, 0.16), 0 4px 12px rgba(74, 42, 41, 0.08);
+      aspect-ratio: 1.48 / 1;
+      perspective: 1100px;
       cursor: pointer;
-      perspective: 900px;
-      transition: transform 0.35s ease;
     }
-    .env-box:hover { transform: translateY(-4px) scale(1.015); }
-    .env-flap {
+    .env-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: linear-gradient(160deg, #f8eee7, #efdfd8);
+      box-shadow: 0 24px 52px rgba(74, 42, 41, 0.17), 0 6px 16px rgba(74, 42, 41, 0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .env-stage:hover .env-box { transform: translateY(-4px); }
+    .env-box.unfolding { transform: translateY(34px); }
+
+    /* Champagne-gold diamond inner liner */
+    .env-liner {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background-color: #f6ede0;
+      background-image:
+        linear-gradient(45deg, rgba(195, 152, 75, 0.14) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(195, 152, 75, 0.14) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(195, 152, 75, 0.14) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(195, 152, 75, 0.14) 75%);
+      background-size: 22px 22px;
+      background-position: 0 0, 0 11px, 11px -11px, -11px 0;
+      z-index: 1;
+    }
+
+    /* Rising Luxury Card Inside Pocket */
+    .env-card-peek {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 8%;
+      height: 84%;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fffdf9 0%, #fbf6ee 100%);
+      border: 1px solid rgba(195, 152, 75, 0.65);
+      box-shadow: 0 10px 26px rgba(74, 42, 41, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 12px;
+      text-align: center;
+      z-index: 2;
+      transform: translateY(0) scale(0.96);
+      opacity: 0;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.42s, opacity 0.45s ease 0.38s;
+    }
+    .env-card-peek::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(195, 152, 75, 0.32);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+    .env-box.unfolding .env-card-peek {
+      opacity: 1;
+      transform: translateY(-64%) scale(1.03);
+    }
+    .peek-ganesh {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 13px;
+      color: var(--gold-dark);
+      margin-bottom: 3px;
+    }
+    .peek-names {
+      font-family: 'Parisienne', cursive;
+      font-size: 29px;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .peek-date {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-top: 6px;
+    }
+
+    /* Front Left, Right & Bottom Pocket Flaps (clean open-top U-border!) */
+    .env-front-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    /* 3D Rotating Top Flap */
+    .env-flap-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1) 0.14s, z-index 0s linear 0.5s;
+      pointer-events: none;
+    }
+    .env-box.unfolding .env-flap-wrap {
+      transform: rotateX(176deg);
+      z-index: 1;
+    }
+    .env-flap-face {
       position: absolute;
       inset: 0;
       clip-path: polygon(0 0, 100% 0, 50% 58%);
-      background: linear-gradient(180deg, #fcf5f2, #f1e1dd);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       border-top-left-radius: 12px;
       border-top-right-radius: 12px;
-      transform-origin: top center;
-      transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1);
-      z-index: 3;
-      box-shadow: inset 0 -1px 0 rgba(195, 152, 75, 0.45);
     }
-    .env-box.unfolding .env-flap { transform: rotateX(168deg); }
-    .env-pocket {
-      position: absolute;
-      inset: 0;
-      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
-      background: linear-gradient(180deg, #f8eee9, #eedcd7);
-      border-bottom-left-radius: 12px;
-      border-bottom-right-radius: 12px;
-      z-index: 2;
+    .env-flap-outer {
+      background: linear-gradient(180deg, #fcf5f2 0%, #f1e1dc 100%);
+      filter: drop-shadow(0 5px 8px rgba(74, 42, 41, 0.12));
     }
+    .env-flap-inner {
+      transform: rotateX(180deg);
+      background: linear-gradient(180deg, #f3e4c9 0%, #f9f1e2 100%);
+    }
+
+    /* Sculpted Metallic Antique-Gold Wax Seal (guaranteed single-line A & P!) */
     .wax-seal {
       position: absolute;
       left: 50%;
-      top: 54%;
+      top: 56%;
       transform: translate(-50%, -50%);
-      width: 82px;
-      height: 82px;
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
-      z-index: 4;
-      background: radial-gradient(circle at 32% 30%, #f6e3ac 0%, #d4ab55 48%, #9c6f2b 100%);
-      box-shadow: 0 8px 20px rgba(74, 42, 41, 0.28), inset 0 0 0 5px rgba(255, 245, 214, 0.32);
+      z-index: 5;
+      background: radial-gradient(circle at 32% 28%, #f8e7b5 0%, #d4ab55 48%, #986b27 100%);
+      box-shadow:
+        0 9px 22px rgba(74, 42, 41, 0.28),
+        inset 0 2px 4px rgba(255, 250, 232, 0.55),
+        inset 0 -3px 6px rgba(96, 63, 18, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
+      white-space: nowrap;
       font-family: 'Parisienne', cursive;
-      font-size: 24px;
+      font-size: 21px;
+      line-height: 1;
+      letter-spacing: -0.02em;
       padding-top: 2px;
-      color: #fff6dc;
-      text-shadow: 0 1px 2px rgba(92, 59, 14, 0.7);
+      color: #fff8e2;
+      text-shadow: 0 1px 2px rgba(92, 59, 14, 0.72);
       animation: sealPulse 2.4s ease-in-out infinite;
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transition: opacity 0.38s ease, transform 0.42s ease;
+    }
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 245, 214, 0.55);
+      pointer-events: none;
     }
     .env-box.unfolding .wax-seal {
       opacity: 0;
-      transform: translate(-50%, -50%) scale(1.22);
+      transform: translate(-50%, -50%) scale(1.26);
     }
     @keyframes sealPulse {
-      0%, 100% { box-shadow: 0 8px 20px rgba(74,42,41,0.26), 0 0 0 0 rgba(212,171,85,0.45); }
-      50% { box-shadow: 0 10px 26px rgba(74,42,41,0.28), 0 0 0 14px rgba(212,171,85,0); }
+      0%, 100% { box-shadow: 0 9px 22px rgba(74,42,41,0.26), 0 0 0 0 rgba(212,171,85,0.48); }
+      50% { box-shadow: 0 11px 28px rgba(74,42,41,0.28), 0 0 0 14px rgba(212,171,85,0); }
+    }
+
+    .gate-footer {
+      text-align: center;
+      margin-top: 26px;
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
     .gate-cta {
-      margin-top: 26px;
       font-family: 'Montserrat', sans-serif;
       font-size: 11px;
       font-weight: 500;
       letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--gold-dark);
-      background: rgba(255, 253, 249, 0.65);
-      border: 1px solid rgba(195, 152, 75, 0.65);
+      background: rgba(255, 253, 249, 0.75);
+      border: 1px solid rgba(195, 152, 75, 0.68);
       border-radius: 999px;
       padding: 12px 28px;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.28s ease;
     }
     .gate-cta:hover {
       background: var(--gold-dark);
       color: #fffdf9;
     }
+    .gate-dates {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-top: 14px;
+      opacity: 0.85;
+    }
 
-    /* Single Seamless Silk-Ivory Editorial Canvas */
+    /* =====================================================================
+       Single Seamless Silk-Ivory Editorial Canvas
+       ===================================================================== */
     .canvas-scroll {
       position: relative;
       z-index: 2;
@@ -210,7 +386,6 @@
       min-height: 100vh;
       overflow: hidden;
     }
-    /* Delicate continuous gold filigree frame running down the single scroll */
     .canvas-scroll::before {
       content: "";
       position: fixed;
@@ -225,7 +400,6 @@
       z-index: 4;
     }
 
-    /* Continuous Flowing Editorial Bands (no boxed pages!) */
     .band {
       position: relative;
       padding: 58px 28px 56px;
@@ -246,11 +420,10 @@
       background: radial-gradient(ellipse 90% 55% at 50% 50%, var(--blush-tint) 0%, transparent 78%);
     }
     .band-rsvp {
-      padding-bottom: 120px;
+      padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px));
       background: radial-gradient(ellipse 90% 50% at 50% 100%, rgba(243, 224, 222, 0.52) 0%, transparent 72%);
     }
 
-    /* Seamless Botanical Gold Band Separator */
     .band-sep {
       display: flex;
       align-items: center;
@@ -273,7 +446,6 @@
       flex-shrink: 0;
     }
 
-    /* Scroll Reveal Choreography */
     .reveal {
       opacity: 0;
       transform: translateY(20px);
@@ -284,7 +456,7 @@
       transform: translateY(0);
     }
 
-    /* Unified Luxury Typography (100% Parisienne — zero mixed-font letters!) */
+    /* Unified Luxury Typography (100% Parisienne) */
     .devanagari {
       font-family: 'Noto Serif Devanagari', serif;
       font-size: 19px;
@@ -323,6 +495,20 @@
       color: var(--sage);
     }
     .kicker-gold { color: var(--gold-dark); }
+    .city-pill {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sage);
+      background: rgba(93, 122, 97, 0.10);
+      border: 1px solid rgba(93, 122, 97, 0.26);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin: 4px 0 10px;
+    }
     .parents {
       font-size: 23px;
       font-weight: 700;
@@ -510,10 +696,7 @@
       border-color: transparent;
       box-shadow: 0 6px 18px rgba(156, 111, 43, 0.24);
     }
-    .event-tab .tab-day {
-      opacity: 0.78;
-      font-weight: 400;
-    }
+    .event-tab .tab-day { opacity: 0.78; font-weight: 400; }
     .event-tab.active .tab-day { opacity: 0.94; }
 
     .event-stage-wrap {
@@ -523,8 +706,8 @@
       touch-action: pan-y;
     }
     .event-stage {
-      transition: opacity 0.28s ease, transform 0.28s ease;
-      min-height: 455px;
+      transition: opacity 0.26s ease, transform 0.26s ease;
+      min-height: 465px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -590,9 +773,7 @@
     }
 
     /* Full Schedule At-a-Glance Drawer */
-    .schedule-toggle-wrap {
-      margin-top: 20px;
-    }
+    .schedule-toggle-wrap { margin-top: 20px; }
     .schedule-drawer {
       max-height: 0;
       overflow: hidden;
@@ -601,7 +782,7 @@
       margin-top: 0;
     }
     .schedule-drawer.open {
-      max-height: 920px;
+      max-height: 960px;
       opacity: 1;
       margin-top: 24px;
     }
@@ -692,7 +873,7 @@
       font-size: 19px;
       font-style: italic;
       color: var(--body);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     /* Interactive February 2027 Calendar */
@@ -737,9 +918,7 @@
       transform: scale(1.1);
       background: rgba(230, 200, 133, 0.48);
     }
-    .cal-day.hi-main {
-      background: rgba(232, 185, 190, 0.44);
-    }
+    .cal-day.hi-main { background: rgba(232, 185, 190, 0.44); }
     .cal-day.cal-active {
       background: linear-gradient(135deg, #a77832, #c99d50);
       color: #fffdf9;
@@ -879,6 +1058,14 @@
       padding: 24px 20px;
       margin: 22px 0 28px;
     }
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
     .form-row { margin-bottom: 15px; }
     .form-label {
       display: block;
@@ -967,7 +1154,7 @@
       font-weight: 500;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      padding: 11px 22px;
+      padding: 11px 20px;
       border-radius: 999px;
       transition: all 0.25s ease;
       cursor: pointer;
@@ -1012,12 +1199,33 @@
       letter-spacing: 0.08em;
     }
 
-    .hashtag {
+    /* Interactive Copyable Hashtag */
+    .hashtag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: none;
+      border: none;
+      font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 22px;
       font-style: italic;
       color: var(--gold-dark);
       letter-spacing: 0.06em;
       margin-top: 6px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .hashtag-btn:hover { background: rgba(230, 200, 133, 0.22); }
+    .copy-badge {
+      font-family: 'Montserrat', sans-serif;
+      font-style: normal;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sage);
+      opacity: 0.8;
     }
     .footer-sign {
       font-size: 18.5px;
@@ -1029,18 +1237,17 @@
     /* Floating Champagne-Gold Music Pill (Top Right) */
     .music-bar {
       position: fixed;
-      top: 14px;
+      top: max(14px, env(safe-area-inset-top, 14px));
       right: 14px;
       z-index: 45;
       display: flex;
       align-items: center;
-      gap: 5px;
       background: rgba(255, 253, 249, 0.90);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(195, 152, 75, 0.52);
       border-radius: 999px;
-      padding: 5px 10px;
+      padding: 5px 8px;
       box-shadow: 0 8px 22px rgba(74, 42, 41, 0.12);
     }
     .music-btn {
@@ -1053,7 +1260,7 @@
       text-transform: uppercase;
       color: var(--ink);
       cursor: pointer;
-      padding: 5px 8px;
+      padding: 5px 10px;
       border-radius: 999px;
       transition: background 0.2s ease, color 0.2s ease;
     }
@@ -1063,10 +1270,10 @@
       color: #fffdf9;
     }
 
-    /* Floating Glassmorphic Bottom Navigation Pill */
+    /* Floating Glassmorphic Bottom Navigation Pill (iPhone safe-area aware) */
     .bottom-nav {
       position: fixed;
-      bottom: 16px;
+      bottom: max(14px, env(safe-area-inset-bottom, 14px));
       left: 50%;
       transform: translateX(-50%) translateY(24px);
       z-index: 45;
@@ -1112,7 +1319,6 @@
     @media (max-width: 420px) {
       .band { padding: 48px 20px 46px; }
       .band-hero { padding-top: 64px; }
-      .band-rsvp { padding-bottom: 112px; }
       .nav-pill { padding: 7px 10px; font-size: 9.5px; letter-spacing: 0.1em; }
     }
   </style>
@@ -1126,16 +1332,55 @@
     <button class="music-btn active" id="btnToggleMusic" onclick="toggleMusic()">&#9834; Play</button>
   </div>
 
-  <!-- Interactive Wax-Seal Envelope Gate -->
+  <!-- Luxury 3D Wax-Seal Envelope Gate -->
   <div class="envelope-gate" id="envelopeGate">
-    <div class="gate-kicker">You are cordially invited to</div>
-    <div class="gate-title">Amit &amp; Pragati</div>
-    <div class="env-box" id="envBox" onclick="openEnvelope()" role="button" aria-label="Open Wedding Invitation">
-      <div class="env-flap"></div>
-      <div class="env-pocket"></div>
-      <div class="wax-seal">A &amp; P</div>
+    <div class="gate-header">
+      <div class="gate-guest" id="gateGuest"></div>
+      <div class="gate-kicker">You are cordially invited to</div>
+      <div class="gate-subline">The Wedding Celebration of</div>
+      <div class="gate-title">Amit &amp; Pragati</div>
     </div>
-    <button class="gate-cta" onclick="openEnvelope()">Tap to Open Invitation</button>
+
+    <div class="env-stage" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Open Wedding Invitation" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openEnvelope();}">
+      <div class="env-box" id="envBox">
+        <div class="env-liner"></div>
+
+        <!-- Mini invitation card that glides gracefully out of the pocket -->
+        <div class="env-card-peek" aria-hidden="true">
+          <div class="peek-ganesh">श्री गणेशाय नमः</div>
+          <div class="peek-names">Amit &amp; Pragati</div>
+          <div class="peek-date">21 February 2027</div>
+        </div>
+
+        <!-- Crisp layered side + bottom pocket with open-top U-shape antique-gold border -->
+        <svg class="env-front-svg" viewBox="0 0 360 244" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="envBotGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f9f0eb" />
+              <stop offset="100%" stop-color="#eedcd6" />
+            </linearGradient>
+          </defs>
+          <polygon points="0,0 180,132 0,244" fill="#f3e5e0" />
+          <polygon points="360,0 180,132 360,244" fill="#eeddd7" />
+          <polygon points="0,244 180,114 360,244" fill="url(#envBotGrad)" stroke="rgba(195,152,75,0.48)" stroke-width="1.3" />
+          <path d="M 1.2 10 L 1.2 232 Q 1.2 242.8 12 242.8 L 348 242.8 Q 358.8 242.8 358.8 232 L 358.8 10" fill="none" stroke="rgba(195,152,75,0.62)" stroke-width="1.8" />
+        </svg>
+
+        <!-- 3D Rotating Top Flap -->
+        <div class="env-flap-wrap">
+          <div class="env-flap-face env-flap-outer"></div>
+          <div class="env-flap-face env-flap-inner"></div>
+        </div>
+
+        <!-- Single-Line Embossed Antique-Gold A & P Wax Seal -->
+        <div class="wax-seal">A &amp; P</div>
+      </div>
+    </div>
+
+    <div class="gate-footer">
+      <button class="gate-cta" onclick="openEnvelope()">Tap to Open Invitation</button>
+      <div class="gate-dates">19 &bull; 20 &bull; 21 February 2027</div>
+    </div>
   </div>
 
   <!-- Single Continuous Silk-Ivory Invitation Scroll -->
@@ -1161,7 +1406,12 @@
       </div>
 
       <div class="event-date" style="color:var(--gold-dark);margin-top:8px;">SUNDAY &bull; 21ST FEBRUARY 2027</div>
-      <div class="hashtag">#AmitWedsPragati</div>
+      <div>
+        <button class="hashtag-btn" type="button" onclick="copyHashtag(this)" title="Tap to copy hashtag">
+          <span>#AmitWedsPragati</span>
+          <span class="copy-badge">Copy</span>
+        </button>
+      </div>
 
       <p class="kicker" style="margin-top:18px;">Countdown to the Wedding Ceremony</p>
       <div class="countdown" id="countdown">
@@ -1172,7 +1422,8 @@
       </div>
 
       <div class="btn-row" style="margin-top:16px;">
-        <button class="btn btn-outline" onclick="downloadICS()">Save All Dates to Calendar (.ics)</button>
+        <a class="btn btn-gold" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Ceremony+%E2%80%94+Amit+%26+Pragati&dates=20270221T143000Z/20270221T183000Z&details=Baraat+Welcome+8%3A00+PM+followed+by+Dinner.+%23AmitWedsPragati+%E2%80%94+https%3A%2F%2Famitgomi.in%2FAmitWedsPragati%2F&location=The+Ashoka+Farm+%26+Resort%2C+Sector+H6%2C+Gurugram%2C+Haryana" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+        <button class="btn btn-outline" type="button" onclick="downloadICS()">Download All Dates (.ics)</button>
       </div>
 
       <a class="scroll-cue" href="#events">
@@ -1202,50 +1453,50 @@
         <div class="event-stage" id="eventStage"></div>
 
         <div class="stage-controls">
-          <button class="stage-arrow" onclick="stepEvent(-1)" aria-label="Previous celebration">&lsaquo;</button>
+          <button class="stage-arrow" type="button" onclick="stepEvent(-1)" aria-label="Previous celebration">&lsaquo;</button>
           <div class="stage-dots" id="stageDots">
-            <button class="stage-dot active" onclick="selectEvent(0)" aria-label="Lagan Ceremony"></button>
-            <button class="stage-dot" onclick="selectEvent(1)" aria-label="Haldi and Mehendi"></button>
-            <button class="stage-dot" onclick="selectEvent(2)" aria-label="Ghurchari and Baraat"></button>
-            <button class="stage-dot" onclick="selectEvent(3)" aria-label="Wedding Ceremony"></button>
+            <button class="stage-dot active" type="button" onclick="selectEvent(0)" aria-label="Lagan Ceremony"></button>
+            <button class="stage-dot" type="button" onclick="selectEvent(1)" aria-label="Haldi and Mehendi"></button>
+            <button class="stage-dot" type="button" onclick="selectEvent(2)" aria-label="Ghurchari and Baraat"></button>
+            <button class="stage-dot" type="button" onclick="selectEvent(3)" aria-label="Wedding Ceremony"></button>
           </div>
-          <button class="stage-arrow" onclick="stepEvent(1)" aria-label="Next celebration">&rsaquo;</button>
+          <button class="stage-arrow" type="button" onclick="stepEvent(1)" aria-label="Next celebration">&rsaquo;</button>
         </div>
       </div>
 
       <!-- Full Schedule Drawer for One-Tap Overview -->
       <div class="schedule-toggle-wrap">
-        <button class="btn btn-outline" id="btnToggleSchedule" onclick="toggleFullSchedule()">View Full Schedule at a Glance</button>
+        <button class="btn btn-outline" type="button" id="btnToggleSchedule" onclick="toggleFullSchedule()">View Full Schedule at a Glance</button>
       </div>
       <div class="schedule-drawer" id="scheduleDrawer">
         <div class="timeline-list">
           <div class="timeline-item">
-            <div class="tl-date">Friday &bull; 19th February 2027</div>
+            <div class="tl-date">Friday &bull; 19th February 2027 &bull; Mahendragarh</div>
             <div class="tl-title">Lagan Ceremony</div>
             <div class="tl-meta">4:00 PM Onwards &bull; Followed by Dinner</div>
             <div class="tl-venue">BPM Garden, Mahendragarh, Haryana</div>
-            <a class="tl-map" href="https://maps.app.goo.gl/4LAQsUMy1NfZ6dSM6" target="_blank" rel="noopener">Open Directions &rarr;</a>
+            <a class="tl-map" href="https://maps.app.goo.gl/4LAQsUMy1NfZ6dSM6" target="_blank" rel="noopener noreferrer">Open Directions &rarr;</a>
           </div>
           <div class="timeline-item">
-            <div class="tl-date">Saturday &bull; 20th February 2027</div>
+            <div class="tl-date">Saturday &bull; 20th February 2027 &bull; Mahendragarh</div>
             <div class="tl-title">Haldi &amp; Mehendi</div>
             <div class="tl-meta">Haldi: 10:00 AM &bull; Mehendi: 4:00 PM</div>
             <div class="tl-venue">Khatod, Mahendragarh, Haryana</div>
-            <a class="tl-map" href="https://maps.app.goo.gl/tosyWM1WKopnBTr28" target="_blank" rel="noopener">Open Directions &rarr;</a>
+            <a class="tl-map" href="https://maps.app.goo.gl/tosyWM1WKopnBTr28" target="_blank" rel="noopener noreferrer">Open Directions &rarr;</a>
           </div>
           <div class="timeline-item">
-            <div class="tl-date">Sunday &bull; 21st February 2027</div>
+            <div class="tl-date">Sunday &bull; 21st February 2027 &bull; Mahendragarh</div>
             <div class="tl-title">Ghurchari &amp; Baraat</div>
             <div class="tl-meta">Ghurchari: 4:00 PM &bull; Baraat Departure: 5:00 PM</div>
             <div class="tl-venue">Departure From Residence — Khatod, Mahendragarh, Haryana</div>
-            <a class="tl-map" href="https://maps.app.goo.gl/tosyWM1WKopnBTr28" target="_blank" rel="noopener">Residence Map Pin &rarr;</a>
+            <a class="tl-map" href="https://maps.app.goo.gl/tosyWM1WKopnBTr28" target="_blank" rel="noopener noreferrer">Residence Map Pin &rarr;</a>
           </div>
           <div class="timeline-item">
-            <div class="tl-date">Sunday &bull; 21st February 2027</div>
+            <div class="tl-date">Sunday &bull; 21st February 2027 &bull; Gurugram</div>
             <div class="tl-title">Wedding Ceremony</div>
             <div class="tl-meta">Baraat Welcome: 8:00 PM &bull; Followed by Dinner</div>
             <div class="tl-venue">The Ashoka Farm &amp; Resort, Sector H6, Gurugram, Haryana</div>
-            <a class="tl-map" href="https://maps.app.goo.gl/caCtP2oHGrr632Yk9" target="_blank" rel="noopener">Open Directions &rarr;</a>
+            <a class="tl-map" href="https://maps.app.goo.gl/caCtP2oHGrr632Yk9" target="_blank" rel="noopener noreferrer">Open Directions &rarr;</a>
           </div>
         </div>
       </div>
@@ -1288,21 +1539,29 @@
     <section class="band band-rsvp reveal" id="rsvp" data-section="rsvp">
       <img class="crest-img" src="img/monogram_ap.jpg" alt="A and P Floral Wedding Monogram" />
       <h2 class="script-event" style="margin-top:0;">Amit &amp; Pragati</h2>
-      <div class="hashtag">#AmitWedsPragati</div>
+      <div>
+        <button class="hashtag-btn" type="button" onclick="copyHashtag(this)" title="Tap to copy hashtag">
+          <span>#AmitWedsPragati</span>
+          <span class="copy-badge">Copy</span>
+        </button>
+      </div>
 
       <div class="divider"><span></span></div>
       <div class="kicker kicker-gold">Kindly Respond &bull; R. S. V. P.</div>
       <p class="italic-note" style="font-size:18px;">Please let us know which celebrations you will join</p>
 
       <form class="rsvp-form" id="rsvpForm" onsubmit="submitRSVP(event)">
+        <!-- Invisible anti-bot honeypot field -->
+        <input class="hp-field" id="rsvpWebsite" type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" />
+
         <div class="form-two-col">
           <div class="form-row">
             <label class="form-label" for="rsvpName">Your Full Name *</label>
-            <input class="form-input" id="rsvpName" type="text" required placeholder="e.g., Rahul Sharma" />
+            <input class="form-input" id="rsvpName" type="text" required maxlength="80" placeholder="e.g., Rahul Sharma" />
           </div>
           <div class="form-row">
             <label class="form-label" for="rsvpPhone">Phone Number</label>
-            <input class="form-input" id="rsvpPhone" type="tel" placeholder="10-digit mobile" />
+            <input class="form-input" id="rsvpPhone" type="tel" maxlength="20" placeholder="10-digit mobile" />
           </div>
         </div>
 
@@ -1339,7 +1598,7 @@
 
         <div class="form-row">
           <label class="form-label" for="rsvpMsg">Blessings or Message (Optional)</label>
-          <textarea class="form-textarea" id="rsvpMsg" rows="2" placeholder="Warm wishes for Amit &amp; Pragati..."></textarea>
+          <textarea class="form-textarea" id="rsvpMsg" rows="2" maxlength="400" placeholder="Warm wishes for Amit &amp; Pragati..."></textarea>
         </div>
 
         <div class="btn-row" style="margin-top:10px;">
@@ -1351,28 +1610,29 @@
         <div class="script-sub" style="font-size:38px;">Thank You!</div>
         <p class="italic-note" id="rsvpConfirmText" style="margin:6px 0 16px;"></p>
         <div class="btn-row">
-          <a class="btn btn-gold" id="rsvpWaBtn" href="#" target="_blank" rel="noopener">Also Send Wishes on WhatsApp</a>
+          <a class="btn btn-gold" id="rsvpWaBtn" href="#" target="_blank" rel="noopener noreferrer">Also Send Wishes on WhatsApp</a>
           <button class="btn btn-outline" type="button" onclick="resetRSVP()">Edit Response</button>
         </div>
       </div>
 
       <div class="kicker" style="margin-bottom:4px;">Or Contact Family Directly</div>
 
-      <div class="rsvp-grid">
-        <div class="rsvp-person">
+      <!-- Contact links hydrated via JS to block basic HTML phone-number scrapers -->
+      <div class="rsvp-grid" id="familyContacts">
+        <div class="rsvp-person" data-contact="0">
           <div class="rsvp-name">Praveen Yadav</div>
-          <div class="rsvp-phone">+91 94660 41669</div>
+          <div class="rsvp-phone" data-phone-display></div>
           <div class="btn-row">
-            <a class="btn btn-gold" style="padding:8px 14px;font-size:9.5px;" href="https://wa.me/919466041669?text=Warm%20wishes%20for%20Amit%20%26%20Pragati!%20We%20will%20gladly%20join%20the%20celebrations." target="_blank" rel="noopener">WhatsApp</a>
-            <a class="btn btn-outline" style="padding:8px 14px;font-size:9.5px;" href="tel:+919466041669">Call</a>
+            <a class="btn btn-gold" style="padding:8px 14px;font-size:9.5px;" data-wa-link href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" style="padding:8px 14px;font-size:9.5px;" data-tel-link href="#">Call</a>
           </div>
         </div>
-        <div class="rsvp-person">
+        <div class="rsvp-person" data-contact="1">
           <div class="rsvp-name">Vineet Yadav</div>
-          <div class="rsvp-phone">+91 80530 81835</div>
+          <div class="rsvp-phone" data-phone-display></div>
           <div class="btn-row">
-            <a class="btn btn-gold" style="padding:8px 14px;font-size:9.5px;" href="https://wa.me/918053081835?text=Warm%20wishes%20for%20Amit%20%26%20Pragati!%20We%20will%20gladly%20join%20the%20celebrations." target="_blank" rel="noopener">WhatsApp</a>
-            <a class="btn btn-outline" style="padding:8px 14px;font-size:9.5px;" href="tel:+918053081835">Call</a>
+            <a class="btn btn-gold" style="padding:8px 14px;font-size:9.5px;" data-wa-link href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" style="padding:8px 14px;font-size:9.5px;" data-tel-link href="#">Call</a>
           </div>
         </div>
       </div>
@@ -1394,21 +1654,71 @@
   <!-- Upgraded Photo Lightbox Modal with Prev/Next & Swipe -->
   <div class="photo-modal" id="photoModal" onclick="if(event.target===this) closePhotoModal()">
     <div class="photo-modal-inner" id="photoModalInner">
-      <button class="modal-close" onclick="closePhotoModal()" aria-label="Close photo">&times;</button>
+      <button class="modal-close" type="button" onclick="closePhotoModal()" aria-label="Close photo">&times;</button>
       <img id="photoModalImg" src="" alt="Amit and Pragati Engagement Photo" />
       <div class="modal-nav-bar">
-        <button class="modal-nav-btn" onclick="stepPhoto(-1)">&lsaquo; Prev</button>
+        <button class="modal-nav-btn" type="button" onclick="stepPhoto(-1)">&lsaquo; Prev</button>
         <span class="modal-counter" id="photoCounter">1 / 3</span>
-        <button class="modal-nav-btn" onclick="stepPhoto(1)">Next &rsaquo;</button>
+        <button class="modal-nav-btn" type="button" onclick="stepPhoto(1)">Next &rsaquo;</button>
       </div>
     </div>
   </div>
 
   <script>
     // -----------------------------------------------------------------------
-    // 1. Background Wedding Music (Kudmayi) & Envelope Opening Gate
+    // 0. Personalized VIP Guest Greeting (?to=Sharma+Family) — XSS-Safe
+    // -----------------------------------------------------------------------
+    (function initPersonalization() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const raw = (params.get('to') || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, 60);
+        if (raw) {
+          const el = document.getElementById('gateGuest');
+          el.textContent = 'Dear ' + raw + ',';
+          el.classList.add('show');
+          const nameInput = document.getElementById('rsvpName');
+          if (nameInput && !nameInput.value) nameInput.value = raw;
+        }
+      } catch (_e) {}
+    })();
+
+    // Hydrate family contact numbers cleanly on load (blocks static HTML scrapers)
+    const CONTACT_PARTS = [
+      ['91', '94660', '41669'], // Praveen Yadav
+      ['91', '80530', '81835'], // Vineet Yadav
+    ];
+    (function hydrateContacts() {
+      const waText = encodeURIComponent('Warm wishes for Amit & Pragati! We will gladly join the celebrations.');
+      document.querySelectorAll('[data-contact]').forEach(card => {
+        const idx = Number(card.dataset.contact);
+        const parts = CONTACT_PARTS[idx];
+        if (!parts) return;
+        const raw = parts.join('');
+        card.querySelector('[data-phone-display]').textContent = '+' + parts[0] + ' ' + parts[1] + ' ' + parts[2];
+        card.querySelector('[data-wa-link]').href = 'https://wa.me/' + raw + '?text=' + waText;
+        card.querySelector('[data-tel-link]').href = 'tel:+' + raw;
+      });
+    })();
+
+    // Copy #AmitWedsPragati helper
+    function copyHashtag(btn) {
+      const badge = btn.querySelector('.copy-badge');
+      const done = () => {
+        badge.textContent = 'Copied!';
+        setTimeout(() => { badge.textContent = 'Copy'; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('#AmitWedsPragati').then(done).catch(done);
+      } else {
+        done();
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 1. Background Wedding Music (Kudmayi) & 3D Envelope Opening Gate
     // -----------------------------------------------------------------------
     const bgAudio = document.getElementById('bgMusic');
+    let envelopeOpened = false;
 
     function updateMusicUI() {
       const btnT = document.getElementById('btnToggleMusic');
@@ -1426,16 +1736,36 @@
       }
     }
 
+    // Auto-pause music cleanly when phone locks or guest switches back to WhatsApp
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && !bgAudio.paused) {
+        bgAudio.pause();
+        updateMusicUI();
+      }
+    });
+
+    function preloadEventVisuals() {
+      ['img/motif_kalash.jpg', 'img/motif_urli.jpg', 'img/motif_ghodi.jpg', 'img/couple_wedding.jpg'].forEach(src => {
+        const im = new Image();
+        im.src = src;
+      });
+    }
+
     function openEnvelope() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
       const box = document.getElementById('envBox');
       const gate = document.getElementById('envelopeGate');
       box.classList.add('unfolding');
+      gate.classList.add('unfolding');
       bgAudio.volume = 0.85;
       bgAudio.play().then(updateMusicUI).catch(() => {});
+      preloadEventVisuals();
+      // Let flap open & mini card glide upward before revealing the full invitation
       setTimeout(() => {
         gate.classList.add('opened');
         document.getElementById('bottomNav').classList.add('ready');
-      }, 720);
+      }, 1350);
     }
     updateMusicUI();
 
@@ -1445,6 +1775,7 @@
     const EVENTS = [
       {
         calDay: 19,
+        cityTag: 'Mahendragarh',
         kicker: 'Celebration I',
         kickerGold: false,
         title: 'Lagan Ceremony',
@@ -1460,6 +1791,7 @@
       },
       {
         calDay: 20,
+        cityTag: 'Mahendragarh',
         kicker: 'Celebration II',
         kickerGold: false,
         title: 'Haldi & Mehendi',
@@ -1475,6 +1807,7 @@
       },
       {
         calDay: 21,
+        cityTag: 'Mahendragarh',
         kicker: 'The Royal Procession',
         kickerGold: true,
         title: 'Ghurchari & Baraat',
@@ -1490,6 +1823,7 @@
       },
       {
         calDay: 21,
+        cityTag: 'Gurugram',
         kicker: 'The Grand Celebration',
         kickerGold: true,
         title: 'Wedding Ceremony',
@@ -1506,6 +1840,7 @@
     ];
 
     let activeEventIdx = 0;
+    let switchTimer = null;
 
     function renderEventMarkup(ev) {
       return `
@@ -1516,11 +1851,12 @@
         <div class="divider"><span></span></div>
         <div class="event-date">${ev.date}</div>
         <div class="event-time">${ev.time}</div>
+        <div class="city-pill">${ev.cityTag}</div>
         <div class="kicker">${ev.venueLabel}</div>
         <div class="venue-name">${ev.venueName}</div>
         <div class="venue-city">${ev.venueCity}</div>
         <div class="btn-row">
-          <a class="btn btn-gold" href="${ev.mapUrl}" target="_blank" rel="noopener">${ev.mapLabel}</a>
+          <a class="btn btn-gold" href="${ev.mapUrl}" target="_blank" rel="noopener noreferrer">${ev.mapLabel}</a>
         </div>
       `;
     }
@@ -1546,15 +1882,21 @@
       });
       syncCalendarHighlight(ev.calDay);
 
+      if (switchTimer) {
+        clearTimeout(switchTimer);
+        switchTimer = null;
+      }
       if (instant) {
         stage.innerHTML = renderEventMarkup(ev);
+        stage.classList.remove('switching');
         return;
       }
       stage.classList.add('switching');
-      setTimeout(() => {
+      switchTimer = setTimeout(() => {
         stage.innerHTML = renderEventMarkup(ev);
         stage.classList.remove('switching');
-      }, 190);
+        switchTimer = null;
+      }, 175);
     }
 
     function stepEvent(delta) {
@@ -1617,11 +1959,10 @@
       }
     })();
 
-    // Initialize Celebrations Explorer on Event 0 (Lagan)
     selectEvent(0, true);
 
     // -----------------------------------------------------------------------
-    // 4. Upgraded Real Engagement Photo Lightbox (Prev / Next / Swipe / Keys)
+    // 4. Upgraded Real Engagement Photo Lightbox (Prev / Next / Swipe / Lock)
     // -----------------------------------------------------------------------
     const GALLERY = [
       { src: 'img/gallery_1.jpg', alt: 'Amit and Pragati Walking Together' },
@@ -1640,9 +1981,11 @@
       photoIdx = idx;
       updatePhotoModal();
       document.getElementById('photoModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
     function closePhotoModal() {
       document.getElementById('photoModal').classList.remove('open');
+      document.body.style.overflow = '';
     }
     function stepPhoto(delta) {
       photoIdx = (photoIdx + delta + GALLERY.length) % GALLERY.length;
@@ -1699,10 +2042,10 @@
     document.querySelectorAll('[data-section]').forEach(el => navSpyObserver.observe(el));
 
     // -----------------------------------------------------------------------
-    // 6. Live Google Sheets RSVP + Champagne-Gold Celebration Burst
+    // 6. Hardened Live Google Sheets RSVP + Champagne-Gold Celebration Burst
     // -----------------------------------------------------------------------
     const RSVP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx0qG6eGVMP12dgQIpnvqcrz-TQxDsd93fD4TPV6NtpdkVOqtOw_280yALK42xkrA-NKQ/exec';
-    const RSVP_WA_PRIMARY = '919466041669'; // Praveen Yadav
+    const RSVP_TOKEN = 'AWP2027';
 
     function toggleEventsSection() {
       const attending = document.querySelector('input[name="rsvpStatus"]:checked').value === 'Joyfully Attending';
@@ -1713,6 +2056,7 @@
     async function submitRSVP(ev) {
       ev.preventDefault();
       const btn = document.getElementById('rsvpSubmitBtn');
+      const website = document.getElementById('rsvpWebsite').value.trim();
       const name = document.getElementById('rsvpName').value.trim();
       const phone = document.getElementById('rsvpPhone').value.trim();
       const status = document.querySelector('input[name="rsvpStatus"]:checked').value;
@@ -1732,19 +2076,20 @@
         attending && events ? ('Events: ' + events) : null,
         message ? ('Wishes: ' + message) : null,
       ].filter(Boolean).join('\n');
-      const waUrl = 'https://wa.me/' + RSVP_WA_PRIMARY + '?text=' + encodeURIComponent(waLines);
+      const waPrimary = CONTACT_PARTS[0].join('');
+      const waUrl = 'https://wa.me/' + waPrimary + '?text=' + encodeURIComponent(waLines);
 
       btn.disabled = true;
       btn.textContent = 'Sending...';
 
       let savedToSheet = false;
-      if (RSVP_SCRIPT_URL) {
+      if (RSVP_SCRIPT_URL && !website) {
         try {
           await fetch(RSVP_SCRIPT_URL, {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ name, phone, status, guests, events, message }),
+            body: JSON.stringify({ token: RSVP_TOKEN, website, name, phone, status, guests, events, message }),
           });
           savedToSheet = true;
         } catch (err) {
@@ -1764,7 +2109,7 @@
       } else {
         confTxt.textContent = 'Dearest ' + name + ', tap below to send your pre-filled RSVP message on WhatsApp to confirm with the family!';
         waBtn.textContent = 'Send RSVP on WhatsApp';
-        window.open(waUrl, '_blank', 'noopener');
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
       }
       conf.classList.add('show');
       if (window.triggerCelebrationBurst) window.triggerCelebrationBurst();
@@ -1778,7 +2123,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 7. Live Countdown (21 Feb 2027, 8:00 PM IST) & Multi-Event .ics Export
+    // 7. Live Countdown (21 Feb 2027, 8:00 PM IST) & Accurate Multi-Event .ics
     // -----------------------------------------------------------------------
     const targetMs = new Date('2027-02-21T20:00:00+05:30').getTime();
     function updateCountdown() {
@@ -1802,20 +2147,29 @@
         'PRODID:-//AmitWedsPragati//Wedding Invitation//EN',
         'BEGIN:VEVENT',
         'SUMMARY:Lagan Ceremony — Amit & Pragati',
+        'DESCRIPTION:4:00 PM Onwards followed by Dinner (#AmitWedsPragati)',
         'DTSTART:20270219T103000Z',
         'DTEND:20270219T163000Z',
         'LOCATION:BPM Garden, Mahendragarh, Haryana (https://maps.app.goo.gl/4LAQsUMy1NfZ6dSM6)',
         'END:VEVENT',
         'BEGIN:VEVENT',
         'SUMMARY:Haldi & Mehendi — Amit & Pragati',
+        'DESCRIPTION:Haldi 10:00 AM, Mehendi 4:00 PM (#AmitWedsPragati)',
         'DTSTART:20270220T043000Z',
         'DTEND:20270220T143000Z',
         'LOCATION:Khatod, Mahendragarh, Haryana (https://maps.app.goo.gl/tosyWM1WKopnBTr28)',
         'END:VEVENT',
         'BEGIN:VEVENT',
-        'SUMMARY:Ghurchari, Baraat & Wedding Ceremony — Amit & Pragati',
-        'DESCRIPTION:Ghurchari 4:00 PM & Baraat Departure 5:00 PM from Khatod, Mahendragarh. Baraat Welcome 8:00 PM followed by Dinner at The Ashoka Farm & Resort, Gurugram.',
+        'SUMMARY:Ghurchari & Baraat Departure — Amit & Pragati',
+        'DESCRIPTION:Ghurchari 4:00 PM & Baraat Departure 5:00 PM from Residence (#AmitWedsPragati)',
         'DTSTART:20270221T103000Z',
+        'DTEND:20270221T123000Z',
+        'LOCATION:Khatod, Mahendragarh, Haryana (https://maps.app.goo.gl/tosyWM1WKopnBTr28)',
+        'END:VEVENT',
+        'BEGIN:VEVENT',
+        'SUMMARY:Wedding Ceremony — Amit & Pragati',
+        'DESCRIPTION:Baraat Welcome 8:00 PM followed by Dinner (#AmitWedsPragati)',
+        'DTSTART:20270221T143000Z',
         'DTEND:20270221T183000Z',
         'LOCATION:The Ashoka Farm & Resort, Sector H6, Gurugram, Haryana (https://maps.app.goo.gl/caCtP2oHGrr632Yk9)',
         'END:VEVENT',
