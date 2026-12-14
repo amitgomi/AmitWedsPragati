@@ -78,8 +78,10 @@
     }
 
     /* =====================================================================
-       Luxury 3D Wax-Seal Envelope Gate
+       Luxury GPU-Accelerated Wax-Seal Envelope Gate (60fps Mobile Smooth)
        ===================================================================== */
+    body.gate-locked { overflow: hidden; }
+
     .envelope-gate {
       position: fixed;
       inset: 0;
@@ -91,7 +93,8 @@
       justify-content: center;
       padding: 24px 20px;
       background: radial-gradient(circle at 50% 42%, #fffcf8 0%, #f7ede7 56%, #ebd9d4 100%);
-      transition: opacity 0.85s ease, visibility 0.85s ease;
+      will-change: opacity, transform;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
     }
     .envelope-gate::before {
       content: "";
@@ -109,19 +112,24 @@
     }
     .envelope-gate.opened {
       opacity: 0;
+      transform: scale(1.045);
       visibility: hidden;
       pointer-events: none;
     }
 
     .gate-header {
       text-align: center;
-      margin-bottom: 26px;
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      margin-bottom: 24px;
+      will-change: opacity, transform;
+      transition: opacity 0.42s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .envelope-gate.unfolding .gate-header,
+    .envelope-gate.unfolding .gate-header {
+      opacity: 0;
+      transform: translate3d(0, -14px, 0);
+    }
     .envelope-gate.unfolding .gate-footer {
       opacity: 0;
-      transform: translateY(-10px);
+      transform: translate3d(0, 12px, 0);
     }
     .gate-guest {
       display: none;
@@ -158,13 +166,14 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* 3D Layered Stationery Envelope */
+    /* Clean GPU-Composited Stationery Envelope (zero filter/z-index snap) */
     .env-stage {
       position: relative;
       width: min(350px, 86vw);
       aspect-ratio: 1.48 / 1;
-      perspective: 1100px;
+      perspective: 1000px;
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
     .env-box {
       position: relative;
@@ -172,12 +181,11 @@
       height: 100%;
       border-radius: 12px;
       background: linear-gradient(160deg, #f8eee7, #efdfd8);
-      box-shadow: 0 24px 52px rgba(74, 42, 41, 0.17), 0 6px 16px rgba(74, 42, 41, 0.08);
-      transform-style: preserve-3d;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 22px 46px rgba(74, 42, 41, 0.16), 0 6px 14px rgba(74, 42, 41, 0.08);
+      will-change: transform;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .env-stage:hover .env-box { transform: translateY(-4px); }
-    .env-box.unfolding { transform: translateY(34px); }
+    .env-box.unfolding { transform: translate3d(0, 26px, 0); }
 
     /* Champagne-gold diamond inner liner */
     .env-liner {
@@ -195,7 +203,7 @@
       z-index: 1;
     }
 
-    /* Rising Luxury Card Inside Pocket */
+    /* Rising Luxury Card Inside Pocket (starts smoothly while flap opens) */
     .env-card-peek {
       position: absolute;
       left: 7%;
@@ -205,7 +213,7 @@
       border-radius: 8px;
       background: linear-gradient(180deg, #fffdf9 0%, #fbf6ee 100%);
       border: 1px solid rgba(195, 152, 75, 0.65);
-      box-shadow: 0 10px 26px rgba(74, 42, 41, 0.14);
+      box-shadow: 0 10px 24px rgba(74, 42, 41, 0.13);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -213,9 +221,10 @@
       padding: 14px 12px;
       text-align: center;
       z-index: 2;
-      transform: translateY(0) scale(0.96);
+      will-change: transform, opacity;
+      transform: translate3d(0, 4%, 0) scale(0.95);
       opacity: 0;
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.42s, opacity 0.45s ease 0.38s;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.24s, opacity 0.36s ease 0.22s;
     }
     .env-card-peek::before {
       content: "";
@@ -227,7 +236,7 @@
     }
     .env-box.unfolding .env-card-peek {
       opacity: 1;
-      transform: translateY(-64%) scale(1.03);
+      transform: translate3d(0, -54%, 0) scale(1.03);
     }
     .peek-ganesh {
       font-family: 'Noto Serif Devanagari', serif;
@@ -262,36 +271,21 @@
       overflow: hidden;
     }
 
-    /* 3D Rotating Top Flap */
-    .env-flap-wrap {
+    /* Smooth SVG Top Flap (GPU rotateX, zero filter lag, fades gently behind card) */
+    .env-flap-svg {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 4;
-      transform-origin: top center;
-      transform-style: preserve-3d;
-      transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1) 0.14s, z-index 0s linear 0.5s;
+      transform-origin: 50% 0%;
+      will-change: transform, opacity;
       pointer-events: none;
+      transition: transform 0.62s cubic-bezier(0.4, 0, 0.2, 1) 0.08s, opacity 0.28s ease 0.36s;
     }
-    .env-box.unfolding .env-flap-wrap {
-      transform: rotateX(176deg);
-      z-index: 1;
-    }
-    .env-flap-face {
-      position: absolute;
-      inset: 0;
-      clip-path: polygon(0 0, 100% 0, 50% 58%);
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-top-left-radius: 12px;
-      border-top-right-radius: 12px;
-    }
-    .env-flap-outer {
-      background: linear-gradient(180deg, #fcf5f2 0%, #f1e1dc 100%);
-      filter: drop-shadow(0 5px 8px rgba(74, 42, 41, 0.12));
-    }
-    .env-flap-inner {
-      transform: rotateX(180deg);
-      background: linear-gradient(180deg, #f3e4c9 0%, #f9f1e2 100%);
+    .env-box.unfolding .env-flap-svg {
+      transform: rotateX(165deg);
+      opacity: 0;
     }
 
     /* Sculpted Metallic Antique-Gold Wax Seal (guaranteed single-line A & P!) */
@@ -299,14 +293,14 @@
       position: absolute;
       left: 50%;
       top: 56%;
-      transform: translate(-50%, -50%);
+      transform: translate3d(-50%, -50%, 0);
       width: 88px;
       height: 88px;
       border-radius: 50%;
       z-index: 5;
       background: radial-gradient(circle at 32% 28%, #f8e7b5 0%, #d4ab55 48%, #986b27 100%);
       box-shadow:
-        0 9px 22px rgba(74, 42, 41, 0.28),
+        0 8px 20px rgba(74, 42, 41, 0.26),
         inset 0 2px 4px rgba(255, 250, 232, 0.55),
         inset 0 -3px 6px rgba(96, 63, 18, 0.45);
       display: flex;
@@ -320,8 +314,8 @@
       padding-top: 2px;
       color: #fff8e2;
       text-shadow: 0 1px 2px rgba(92, 59, 14, 0.72);
-      animation: sealPulse 2.4s ease-in-out infinite;
-      transition: opacity 0.38s ease, transform 0.42s ease;
+      will-change: transform, opacity;
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .wax-seal::before {
       content: "";
@@ -331,19 +325,31 @@
       border: 1px dashed rgba(255, 245, 214, 0.55);
       pointer-events: none;
     }
+    /* Pure GPU-composited halo pulse (transform + opacity only!) */
+    .wax-seal::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(212, 171, 85, 0.55);
+      pointer-events: none;
+      animation: sealHalo 2.4s ease-out infinite;
+    }
     .env-box.unfolding .wax-seal {
       opacity: 0;
-      transform: translate(-50%, -50%) scale(1.26);
+      transform: translate3d(-50%, -50%, 0) scale(1.22);
     }
-    @keyframes sealPulse {
-      0%, 100% { box-shadow: 0 9px 22px rgba(74,42,41,0.26), 0 0 0 0 rgba(212,171,85,0.48); }
-      50% { box-shadow: 0 11px 28px rgba(74,42,41,0.28), 0 0 0 14px rgba(212,171,85,0); }
+    @keyframes sealHalo {
+      0% { transform: scale(0.96); opacity: 0.75; }
+      70% { transform: scale(1.28); opacity: 0; }
+      100% { transform: scale(1.28); opacity: 0; }
     }
 
     .gate-footer {
       text-align: center;
       margin-top: 26px;
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      will-change: opacity, transform;
+      transition: opacity 0.38s ease, transform 0.42s ease;
     }
     .gate-cta {
       font-family: 'Montserrat', sans-serif;
@@ -352,12 +358,12 @@
       letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--gold-dark);
-      background: rgba(255, 253, 249, 0.75);
+      background: rgba(255, 253, 249, 0.78);
       border: 1px solid rgba(195, 152, 75, 0.68);
       border-radius: 999px;
       padding: 12px 28px;
       cursor: pointer;
-      transition: all 0.28s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
     .gate-cta:hover {
       background: var(--gold-dark);
@@ -385,6 +391,14 @@
       box-shadow: 0 0 70px rgba(74, 42, 41, 0.10);
       min-height: 100vh;
       overflow: hidden;
+      opacity: 0;
+      transform: translate3d(0, 16px, 0) scale(0.985);
+      will-change: opacity, transform;
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .canvas-scroll.entered {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
     }
     .canvas-scroll::before {
       content: "";
@@ -1323,10 +1337,10 @@
     }
   </style>
 </head>
-<body>
+<body class="gate-locked">
   <div class="scroll-progress" id="scrollProgress"></div>
   <canvas id="petals-canvas"></canvas>
-  <audio id="bgMusic" loop preload="auto" src="music_kudmayi.m4a"></audio>
+  <audio id="bgMusic" loop preload="metadata" src="music_kudmayi.m4a"></audio>
 
   <div class="music-bar" aria-label="Wedding Music Control">
     <button class="music-btn active" id="btnToggleMusic" onclick="toggleMusic()">&#9834; Play</button>
@@ -1366,11 +1380,17 @@
           <path d="M 1.2 10 L 1.2 232 Q 1.2 242.8 12 242.8 L 348 242.8 Q 358.8 242.8 358.8 232 L 358.8 10" fill="none" stroke="rgba(195,152,75,0.62)" stroke-width="1.8" />
         </svg>
 
-        <!-- 3D Rotating Top Flap -->
-        <div class="env-flap-wrap">
-          <div class="env-flap-face env-flap-outer"></div>
-          <div class="env-flap-face env-flap-inner"></div>
-        </div>
+        <!-- Smooth GPU-Composited SVG Top Flap (zero filter lag or z-index pop) -->
+        <svg class="env-flap-svg" viewBox="0 0 360 244" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="envTopGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fdf6f3" />
+              <stop offset="100%" stop-color="#f0e0db" />
+            </linearGradient>
+          </defs>
+          <polygon points="0,4 360,4 180,144" fill="rgba(74,42,41,0.08)" />
+          <polygon points="0,0 360,0 180,138" fill="url(#envTopGrad)" stroke="rgba(195,152,75,0.62)" stroke-width="1.5" />
+        </svg>
 
         <!-- Single-Line Embossed Antique-Gold A & P Wax Seal -->
         <div class="wax-seal">A &amp; P</div>
@@ -1384,7 +1404,7 @@
   </div>
 
   <!-- Single Continuous Silk-Ivory Invitation Scroll -->
-  <main class="canvas-scroll">
+  <main class="canvas-scroll" id="mainCanvas">
 
     <!-- 1. Hero & Sacred Blessing Band -->
     <section class="band band-hero" id="home" data-section="home">
@@ -1756,16 +1776,31 @@
       envelopeOpened = true;
       const box = document.getElementById('envBox');
       const gate = document.getElementById('envelopeGate');
-      box.classList.add('unfolding');
-      gate.classList.add('unfolding');
+      const mainCanvas = document.getElementById('mainCanvas');
+
       bgAudio.volume = 0.85;
       bgAudio.play().then(updateMusicUI).catch(() => {});
-      preloadEventVisuals();
-      // Let flap open & mini card glide upward before revealing the full invitation
+
+      // Trigger GPU animations on the next clean compositor frame
+      requestAnimationFrame(() => {
+        box.classList.add('unfolding');
+        gate.classList.add('unfolding');
+      });
+
+      // Seamless overlapped cross-dissolve (zero hard pause between flap & Hero!)
       setTimeout(() => {
+        document.body.classList.remove('gate-locked');
+        mainCanvas.classList.add('entered');
         gate.classList.add('opened');
         document.getElementById('bottomNav').classList.add('ready');
-      }, 1350);
+      }, 680);
+
+      // Start ambient petals & preload ceremony images only AFTER transition finishes
+      setTimeout(() => {
+        gate.style.display = 'none';
+        if (window.startAmbientPetals) window.startAmbientPetals();
+        preloadEventVisuals();
+      }, 1450);
     }
     updateMusicUI();
 
@@ -2222,7 +2257,9 @@
         }
       };
 
+      let petalsRunning = false;
       function frame(t) {
+        if (!petalsRunning) return;
         ctx.clearRect(0, 0, W, H);
         petals.forEach(p => {
           p.y += p.vy;
@@ -2265,7 +2302,11 @@
         }
         requestAnimationFrame(frame);
       }
-      requestAnimationFrame(frame);
+      window.startAmbientPetals = function () {
+        if (petalsRunning) return;
+        petalsRunning = true;
+        requestAnimationFrame(frame);
+      };
     })();
   </script>
 </body>
