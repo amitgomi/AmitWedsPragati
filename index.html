@@ -1122,9 +1122,8 @@
   <canvas id="petals-canvas"></canvas>
   <audio id="bgMusic" loop preload="auto" src="music_kudmayi.m4a"></audio>
 
-  <div class="music-bar" aria-label="Wedding Music Controls">
-    <button class="music-btn active" id="btnToggleMusic" onclick="toggleMusic()">&#9834; Music</button>
-    <button class="music-btn" id="btnSwitchTrack" onclick="switchTrack()">Kudmayi &#8644;</button>
+  <div class="music-bar" aria-label="Wedding Music Control">
+    <button class="music-btn active" id="btnToggleMusic" onclick="toggleMusic()">&#9834; Play</button>
   </div>
 
   <!-- Interactive Wax-Seal Envelope Gate -->
@@ -1407,22 +1406,15 @@
 
   <script>
     // -----------------------------------------------------------------------
-    // 1. Background Wedding Music & Envelope Opening Gate
+    // 1. Background Wedding Music (Kudmayi) & Envelope Opening Gate
     // -----------------------------------------------------------------------
-    const TRACKS = [
-      { label: 'Kudmayi', src: 'music_kudmayi.m4a' },
-      { label: 'Din Shagna Da', src: 'music_din_shagna_da.m4a' },
-    ];
-    let trackIdx = 0;
     const bgAudio = document.getElementById('bgMusic');
 
     function updateMusicUI() {
       const btnT = document.getElementById('btnToggleMusic');
-      const btnS = document.getElementById('btnSwitchTrack');
       const playing = !bgAudio.paused;
       btnT.textContent = playing ? '♪ Pause' : '♪ Play';
       btnT.classList.toggle('active', playing);
-      btnS.textContent = TRACKS[trackIdx].label + ' ⇄';
     }
 
     function toggleMusic() {
@@ -1430,17 +1422,6 @@
         bgAudio.play().then(updateMusicUI).catch(() => {});
       } else {
         bgAudio.pause();
-        updateMusicUI();
-      }
-    }
-
-    function switchTrack() {
-      const wasPlaying = !bgAudio.paused;
-      trackIdx = (trackIdx + 1) % TRACKS.length;
-      bgAudio.src = TRACKS[trackIdx].src;
-      if (wasPlaying) {
-        bgAudio.play().then(updateMusicUI).catch(() => {});
-      } else {
         updateMusicUI();
       }
     }
