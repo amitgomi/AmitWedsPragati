@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amit &amp; Pragati — Wedding Invitation | February 2027</title>
+  <meta name="description" content="Smt. Rajmesh Devi &amp; Sh. Praveen Yadav cordially invite you to celebrate the wedding of Amit Yadav &amp; Pragati Yadav — February 19, 20 &amp; 21, 2027." />
+  <link rel="icon" type="image/jpeg" href="img/monogram_ap.jpg" />
+
+  <!-- Open Graph / WhatsApp Rich Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://amitgomi.in/AmitWedsPragati/" />
+  <meta property="og:title" content="Amit &amp; Pragati — Wedding Invitation" />
+  <meta property="og:description" content="With the blessings of Lord Ganesha, Smt. Rajmesh Devi &amp; Sh. Praveen Yadav cordially invite you to celebrate the wedding of Amit Yadav &amp; Pragati Yadav • 19, 20 &amp; 21 Feb 2027" />
+  <meta property="og:image" content="https://amitgomi.in/AmitWedsPragati/og_preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Amit &amp; Pragati — Wedding Invitation" />
+  <meta name="twitter:description" content="Sunday, 21st February 2027 • Mahendragarh &amp; Gurugram • #AmitWedsPragati" />
+  <meta name="twitter:image" content="https://amitgomi.in/AmitWedsPragati/og_preview.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ivory: #fbf7f2;
+      --ivory-pure: #fffdf9;
+      --blush-tint: rgba(243, 224, 222, 0.34);
+      --sage-tint: rgba(226, 236, 227, 0.30);
+      --champagne-tint: rgba(244, 234, 214, 0.32);
+      --rose: #885858;
+      --ink: #4a2a29;
+      --body: #5d3d3a;
+      --sage: #5d7a61;
+      --gold-dark: #9c6f2b;
+      --gold: #c3984b;
+      --gold-light: #e6c885;
+      --hairline: rgba(195, 152, 75, 0.34);
+      --hairline-strong: rgba(195, 152, 75, 0.60);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: linear-gradient(180deg, #f6ece4 0%, #f1e5dc 50%, #efe1d7 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top 2px Shimmering Antique-Gold Reading Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      z-index: 48;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold));
+      transition: width 0.08s linear;
+    }
+
+    /* Ambient floating petals & celebratory burst canvas */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Wax-Seal Envelope Overlay */
+    .envelope-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 42%, #fffcf8 0%, #f6ebe6 58%, #ebd9d4 100%);
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    .envelope-gate.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .gate-kicker {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 6px;
+    }
+    .gate-title {
+      font-family: 'Pinyon Script', 'Cormorant Garamond', cursive;
+      font-size: clamp(48px, 12vw, 72px);
+      font-weight: 400;
+      line-height: 1.24;
+      padding: 0 12px 4px;
+      background: linear-gradient(120deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .env-box {
+      position: relative;
+      width: min(350px, 86vw);
+      aspect-ratio: 1.46 / 1;
+      border-radius: 12px;
+      background: linear-gradient(160deg, #f9f1ee, #efe0dc);
+      border: 1.5px solid rgba(195, 152, 75, 0.55);
+      box-shadow: 0 22px 50px rgba(74, 42, 41, 0.16), 0 4px 12px rgba(74, 42, 41, 0.08);
+      cursor: pointer;
+      perspective: 900px;
+      transition: transform 0.35s ease;
+    }
+    .env-box:hover { transform: translateY(-4px) scale(1.015); }
+    .env-flap {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+      background: linear-gradient(180deg, #fcf5f2, #f1e1dd);
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+      z-index: 3;
+      box-shadow: inset 0 -1px 0 rgba(195, 152, 75, 0.45);
+    }
+    .env-box.unfolding .env-flap { transform: rotateX(168deg); }
+    .env-pocket {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+      background: linear-gradient(180deg, #f8eee9, #eedcd7);
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      z-index: 2;
+    }
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      transform: translate(-50%, -50%);
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      z-index: 4;
+      background: radial-gradient(circle at 32% 30%, #f6e3ac 0%, #d4ab55 48%, #9c6f2b 100%);
+      box-shadow: 0 8px 20px rgba(74, 42, 41, 0.28), inset 0 0 0 5px rgba(255, 245, 214, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Pinyon Script', cursive;
+      font-size: 27px;
+      padding-top: 3px;
+      color: #fff6dc;
+      text-shadow: 0 1px 2px rgba(92, 59, 14, 0.7);
+      animation: sealPulse 2.4s ease-in-out infinite;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .env-box.unfolding .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.22);
+    }
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 8px 20px rgba(74,42,41,0.26), 0 0 0 0 rgba(212,171,85,0.45); }
+      50% { box-shadow: 0 10px 26px rgba(74,42,41,0.28), 0 0 0 14px rgba(212,171,85,0); }
+    }
+    .gate-cta {
+      margin-top: 26px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      background: rgba(255, 253, 249, 0.65);
+      border: 1px solid rgba(195, 152, 75, 0.65);
+      border-radius: 999px;
+      padding: 12px 28px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .gate-cta:hover {
+      background: var(--gold-dark);
+      color: #fffdf9;
+    }
+
+    /* Single Seamless Silk-Ivory Editorial Canvas */
+    .canvas-scroll {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--ivory-pure);
+      box-shadow: 0 0 70px rgba(74, 42, 41, 0.10);
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    /* Delicate continuous gold filigree frame running down the single scroll */
+    .canvas-scroll::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(580px, calc(100vw - 18px));
+      border-left: 1px solid rgba(195, 152, 75, 0.26);
+      border-right: 1px solid rgba(195, 152, 75, 0.26);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Continuous Flowing Editorial Bands (no boxed pages!) */
+    .band {
+      position: relative;
+      padding: 58px 28px 56px;
+      text-align: center;
+      scroll-margin-top: 12px;
+    }
+    .band-hero {
+      padding-top: 70px;
+      padding-bottom: 52px;
+      background: radial-gradient(ellipse 90% 55% at 50% 0%, rgba(246, 229, 224, 0.58) 0%, rgba(255, 253, 249, 0) 75%);
+    }
+    .band-events {
+      background:
+        radial-gradient(ellipse 85% 40% at 50% 0%, var(--champagne-tint) 0%, transparent 72%),
+        radial-gradient(ellipse 85% 40% at 50% 100%, var(--sage-tint) 0%, transparent 75%);
+    }
+    .band-moments {
+      background: radial-gradient(ellipse 90% 55% at 50% 50%, var(--blush-tint) 0%, transparent 78%);
+    }
+    .band-rsvp {
+      padding-bottom: 120px;
+      background: radial-gradient(ellipse 90% 50% at 50% 100%, rgba(243, 224, 222, 0.52) 0%, transparent 72%);
+    }
+
+    /* Seamless Botanical Gold Band Separator */
+    .band-sep {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: min(340px, 76%);
+      margin: 0 auto;
+    }
+    .band-sep::before, .band-sep::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .band-sep svg {
+      width: 24px;
+      height: 16px;
+      fill: var(--gold);
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    /* Scroll Reveal Choreography */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1), transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Unified Luxury Typography (100% Pinyon Script — zero mixed-font letters!) */
+    .devanagari {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 19px;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
+    }
+    .script-sub {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 36px;
+      color: var(--gold-dark);
+      line-height: 1.2;
+      font-weight: 400;
+    }
+    .script-hero {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(50px, 13.5vw, 68px);
+      color: var(--ink);
+      line-height: 1.14;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+    .script-event {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(44px, 11vw, 58px);
+      color: var(--ink);
+      line-height: 1.16;
+      margin: 6px 0 4px;
+      font-weight: 400;
+    }
+    .kicker {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+    .kicker-gold { color: var(--gold-dark); }
+    .parents {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 8px;
+      line-height: 1.3;
+    }
+    .italic-note {
+      font-size: 19px;
+      font-style: italic;
+      color: var(--rose);
+      margin: 6px 0;
+      line-height: 1.48;
+    }
+    .amp-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 2px auto;
+      max-width: 190px;
+    }
+    .amp-row::before, .amp-row::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .amp-row span {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-style: italic;
+      color: var(--gold-dark);
+      line-height: 1;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px auto;
+      max-width: 240px;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .divider span {
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+
+    /* Cameos & Seamless Multiplied Watercolor Motifs */
+    .cameo {
+      width: 236px;
+      height: 236px;
+      margin: 22px auto 16px;
+      border-radius: 50%;
+      padding: 6px;
+      border: 1.5px solid rgba(195, 152, 75, 0.72);
+      box-shadow: 0 0 0 5px rgba(255, 253, 249, 0.92), 0 0 0 6px rgba(195, 152, 75, 0.30), 0 14px 32px rgba(74, 42, 41, 0.08);
+      background: var(--ivory);
+      overflow: hidden;
+    }
+    .cameo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    .motif-seamless {
+      display: block;
+      margin: 4px auto 12px;
+      border: none;
+      background: transparent;
+      mix-blend-mode: multiply;
+      max-width: 82%;
+      height: auto;
+    }
+    .motif-kalash { width: 205px; }
+    .motif-urli { width: 245px; margin-top: 10px; margin-bottom: 14px; }
+    .motif-ghodi { width: 240px; }
+    .crest-img {
+      width: 196px;
+      height: 196px;
+      object-fit: contain;
+      margin: 0 auto 6px;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    /* Minimal Hairline Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 390px;
+      margin: 18px auto 12px;
+    }
+    .cd-unit {
+      background: rgba(251, 247, 242, 0.75);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+    .cd-num {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .cd-lbl {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-top: 5px;
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin-top: 26px;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      opacity: 0.85;
+      transition: opacity 0.25s ease;
+    }
+    .scroll-cue:hover { opacity: 1; }
+    .scroll-cue-arrow {
+      font-size: 16px;
+      animation: gentleBounce 2.2s ease-in-out infinite;
+    }
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* Interactive Celebrations Explorer */
+    .event-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 22px auto 10px;
+    }
+    .event-tab {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: rgba(255, 253, 249, 0.82);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 999px;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: all 0.26s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .event-tab:hover {
+      border-color: var(--gold-dark);
+      background: rgba(246, 234, 210, 0.45);
+    }
+    .event-tab.active {
+      background: linear-gradient(135deg, #a77832, #c99d50);
+      color: #fffdf9;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(156, 111, 43, 0.24);
+    }
+    .event-tab .tab-day {
+      opacity: 0.78;
+      font-weight: 400;
+    }
+    .event-tab.active .tab-day { opacity: 0.94; }
+
+    .event-stage-wrap {
+      position: relative;
+      margin: 10px auto 0;
+      padding: 16px 4px 10px;
+      touch-action: pan-y;
+    }
+    .event-stage {
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      min-height: 455px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .event-stage.switching {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .stage-visual {
+      min-height: 235px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+    .stage-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .stage-arrow {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline-strong);
+      background: rgba(255, 253, 249, 0.9);
+      color: var(--gold-dark);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.22s ease;
+    }
+    .stage-arrow:hover {
+      background: var(--gold-dark);
+      color: #fffdf9;
+      border-color: var(--gold-dark);
+    }
+    .stage-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stage-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(195, 152, 75, 0.34);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.25s ease;
+    }
+    .stage-dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    }
+
+    /* Full Schedule At-a-Glance Drawer */
+    .schedule-toggle-wrap {
+      margin-top: 20px;
+    }
+    .schedule-drawer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, margin-top 0.35s ease;
+      margin-top: 0;
+    }
+    .schedule-drawer.open {
+      max-height: 920px;
+      opacity: 1;
+      margin-top: 24px;
+    }
+    .timeline-list {
+      position: relative;
+      text-align: left;
+      max-width: 440px;
+      margin: 0 auto;
+      padding-left: 24px;
+      border-left: 1.5px solid rgba(195, 152, 75, 0.42);
+    }
+    .timeline-item {
+      position: relative;
+      padding: 0 0 22px 14px;
+    }
+    .timeline-item:last-child { padding-bottom: 4px; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -30.5px;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--ivory-pure);
+      border: 2px solid var(--gold-dark);
+    }
+    .tl-date {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+    .tl-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .tl-meta {
+      font-size: 16.5px;
+      font-style: italic;
+      color: var(--gold-dark);
+    }
+    .tl-venue {
+      font-size: 16.5px;
+      color: var(--body);
+      margin-top: 2px;
+    }
+    .tl-map {
+      display: inline-block;
+      margin-top: 5px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(195, 152, 75, 0.55);
+      padding-bottom: 1px;
+    }
+    .tl-map:hover { color: var(--ink); border-color: var(--ink); }
+
+    /* Event Detail Text */
+    .event-date {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+    .event-time {
+      font-size: 19px;
+      font-style: italic;
+      color: var(--gold-dark);
+      margin: 4px 0 14px;
+    }
+    .venue-name {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+    .venue-city {
+      font-size: 19px;
+      font-style: italic;
+      color: var(--body);
+      margin-bottom: 16px;
+    }
+
+    /* Interactive February 2027 Calendar */
+    .cal-block {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(195, 152, 75, 0.24);
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      max-width: 318px;
+      margin: 14px auto 10px;
+      font-size: 16px;
+    }
+    .cal-hdr {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--sage);
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(195, 152, 75, 0.35);
+    }
+    .cal-day {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--body);
+      border-radius: 50%;
+      transition: all 0.22s ease;
+    }
+    .cal-day.hi {
+      font-weight: 700;
+      color: var(--ink);
+      border: 1.6px solid var(--gold-dark);
+      background: rgba(230, 200, 133, 0.24);
+      cursor: pointer;
+    }
+    .cal-day.hi:hover {
+      transform: scale(1.1);
+      background: rgba(230, 200, 133, 0.48);
+    }
+    .cal-day.hi-main {
+      background: rgba(232, 185, 190, 0.44);
+    }
+    .cal-day.cal-active {
+      background: linear-gradient(135deg, #a77832, #c99d50);
+      color: #fffdf9;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(156, 111, 43, 0.34);
+      transform: scale(1.08);
+    }
+    .cal-hint {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose);
+      opacity: 0.85;
+      margin-top: 6px;
+    }
+
+    /* Real Engagement Photo Editorial Gallery */
+    .photo-bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .photo-tile {
+      position: relative;
+      background: var(--ivory);
+      border: 1px solid rgba(195, 152, 75, 0.46);
+      border-radius: 16px;
+      padding: 6px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    .photo-tile:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(74, 42, 41, 0.14);
+    }
+    .photo-tile.wide { grid-column: 1 / -1; }
+    .photo-tile img {
+      width: 100%;
+      display: block;
+      border-radius: 11px;
+      object-fit: cover;
+    }
+    .photo-tile.wide img { aspect-ratio: 3 / 2; object-position: center 25%; }
+    .photo-tile:not(.wide) img { aspect-ratio: 4 / 5; object-position: center 20%; }
+
+    /* Upgraded Photo Lightbox with Prev / Next & Counter */
+    .photo-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(38, 22, 20, 0.90);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .photo-modal.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .photo-modal-inner {
+      position: relative;
+      max-width: min(860px, 92vw);
+      max-height: 88vh;
+      background: var(--ivory-pure);
+      border: 1.5px solid rgba(195, 152, 75, 0.72);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+    }
+    .photo-modal-inner img {
+      display: block;
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+    .modal-close {
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(195, 152, 75, 0.85);
+      background: var(--ivory-pure);
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    }
+    .modal-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 8px 2px;
+    }
+    .modal-nav-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      background: var(--ivory);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 999px;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .modal-nav-btn:hover { background: var(--gold-dark); color: #fffdf9; }
+    .modal-counter {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--rose);
+    }
+
+    /* Seamless Luxury RSVP Form */
+    .rsvp-form {
+      text-align: left;
+      background: rgba(251, 247, 242, 0.72);
+      border-top: 1px solid var(--hairline-strong);
+      border-bottom: 1px solid var(--hairline-strong);
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin: 22px 0 28px;
+    }
+    .form-row { margin-bottom: 15px; }
+    .form-label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 6px;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18.5px;
+      color: var(--ink);
+      background: #fffdf9;
+      border: 1px solid rgba(195, 152, 75, 0.45);
+      border-radius: 12px;
+      padding: 10px 13px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 3px rgba(195, 152, 75, 0.16);
+    }
+    .form-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 440px) { .form-two-col { grid-template-columns: 1fr; } }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      color: var(--ink);
+      background: #fffdf9;
+      border: 1px solid rgba(195, 152, 75, 0.45);
+      border-radius: 999px;
+      padding: 8px 13px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+    .pill-opt input { accent-color: var(--gold-dark); cursor: pointer; }
+    .pill-opt:has(input:checked) {
+      background: rgba(230, 200, 133, 0.28);
+      border-color: var(--gold-dark);
+      font-weight: 500;
+    }
+    .rsvp-status-msg {
+      display: none;
+      text-align: center;
+      padding: 24px 18px;
+      background: rgba(251, 247, 242, 0.85);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 18px;
+      margin: 22px 0 26px;
+    }
+    .rsvp-status-msg.show { display: block; }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 11px 22px;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #a77832, #c99d50);
+      color: #fffdf9;
+      border: none;
+      box-shadow: 0 6px 16px rgba(156, 111, 43, 0.22);
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 9px 22px rgba(156, 111, 43, 0.30); }
+    .btn-outline {
+      background: rgba(255, 253, 249, 0.72);
+      color: var(--ink);
+      border: 1px solid var(--hairline-strong);
+    }
+    .btn-outline:hover { background: var(--ivory); border-color: var(--gold-dark); }
+
+    /* Family Contacts */
+    .rsvp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 18px 0 26px;
+    }
+    @media (max-width: 440px) { .rsvp-grid { grid-template-columns: 1fr; } }
+    .rsvp-person {
+      padding: 16px 12px;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .rsvp-name {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .rsvp-phone {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      color: var(--body);
+      margin: 4px 0 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .hashtag {
+      font-size: 22px;
+      font-style: italic;
+      color: var(--gold-dark);
+      letter-spacing: 0.06em;
+      margin-top: 6px;
+    }
+    .footer-sign {
+      font-size: 18.5px;
+      color: var(--rose);
+      font-style: italic;
+      margin-top: 14px;
+    }
+
+    /* Floating Champagne-Gold Music Pill (Top Right) */
+    .music-bar {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 253, 249, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(195, 152, 75, 0.52);
+      border-radius: 999px;
+      padding: 5px 10px;
+      box-shadow: 0 8px 22px rgba(74, 42, 41, 0.12);
+    }
+    .music-btn {
+      background: none;
+      border: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 5px 8px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .music-btn:hover { background: rgba(243, 228, 226, 0.7); }
+    .music-btn.active {
+      background: linear-gradient(135deg, #a77832, #c99d50);
+      color: #fffdf9;
+    }
+
+    /* Floating Glassmorphic Bottom Navigation Pill */
+    .bottom-nav {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 253, 249, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(195, 152, 75, 0.56);
+      border-radius: 999px;
+      padding: 6px 8px;
+      box-shadow: 0 12px 32px rgba(74, 42, 41, 0.16);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .bottom-nav.ready {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav-pill {
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 999px;
+      transition: all 0.24s ease;
+      white-space: nowrap;
+    }
+    .nav-pill:hover { background: rgba(230, 200, 133, 0.24); }
+    .nav-pill.active {
+      background: linear-gradient(135deg, #a77832, #c99d50);
+      color: #fffdf9;
+      box-shadow: 0 4px 12px rgba(156, 111, 43, 0.26);
+    }
+
+    @media (max-width: 420px) {
+      .band { padding: 48px 20px 46px; }
+      .band-hero { padding-top: 64px; }
+      .band-rsvp { padding-bottom: 112px; }
+      .nav-pill { padding: 7px 10px; font-size: 9.5px; letter-spacing: 0.1em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="petals-canvas"></canvas>
+  <audio id="bgMusic" loop preload="auto" src="music_kudmayi.m4a"></audio>
+
+  <div class="music-bar" aria-label="Wedding Music Controls">
+    <button class="music-btn active" id="btnToggleMusic" onclick="toggleMusic()">&#9834; Music</button>
+    <button class="music-btn" id="btnSwitchTrack" onclick="switchTrack()">Kudmayi &#8644;</button>
+  </div>
+
+  <!-- Interactive Wax-Seal Envelope Gate -->
+  <div class="envelope-gate" id="envelopeGate">
+    <div class="gate-kicker">You are cordially invited to</div>
+    <div class="gate-title">Amit &amp; Pragati</div>
+    <div class="env-box" id="envBox" onclick="openEnvelope()" role="button" aria-label="Open Wedding Invitation">
+      <div class="env-flap"></div>
+      <div class="env-pocket"></div>
+      <div class="wax-seal">A &amp; P</div>
+    </div>
+    <button class="gate-cta" onclick="openEnvelope()">Tap to Open Invitation</button>
+  </div>
+
+  <!-- Single Continuous Silk-Ivory Invitation Scroll -->
+  <main class="canvas-scroll">
+
+    <!-- 1. Hero & Sacred Blessing Band -->
+    <section class="band band-hero" id="home" data-section="home">
+      <div class="devanagari">श्री गणेशाय नमः</div>
+      <div class="script-sub">Shree Ganeshaya Namah</div>
+      <div class="divider"><span></span></div>
+
+      <p class="parents">Smt. Rajmesh Devi &amp; Sh. Praveen Yadav</p>
+      <p class="italic-note">cordially invite you to celebrate the wedding<br />of their beloved son</p>
+
+      <h1 class="script-hero" style="margin-top:14px;">Amit Yadav</h1>
+      <div class="amp-row"><span>&amp;</span></div>
+      <h1 class="script-hero">Pragati Yadav</h1>
+
+      <p class="italic-note" style="margin-top:10px;">daughter of<br /><strong style="font-style:normal;color:var(--ink);font-size:21px;">Late Smt. Usha Devi &amp; Sh. Naresh Kumar</strong></p>
+
+      <div class="cameo">
+        <img src="img/couple_hero.jpg" alt="Amit and Pragati Watercolor Portrait" />
+      </div>
+
+      <div class="event-date" style="color:var(--gold-dark);margin-top:8px;">SUNDAY &bull; 21ST FEBRUARY 2027</div>
+      <div class="hashtag">#AmitWedsPragati</div>
+
+      <p class="kicker" style="margin-top:18px;">Countdown to the Wedding Ceremony</p>
+      <div class="countdown" id="countdown">
+        <div class="cd-unit"><div class="cd-num" id="cd-days">--</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cd-hours">--</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cd-mins">--</div><div class="cd-lbl">Mins</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cd-secs">--</div><div class="cd-lbl">Secs</div></div>
+      </div>
+
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="btn btn-outline" onclick="downloadICS()">Save All Dates to Calendar (.ics)</button>
+      </div>
+
+      <a class="scroll-cue" href="#events">
+        <span>Explore Celebrations</span>
+        <span class="scroll-cue-arrow">&darr;</span>
+      </a>
+    </section>
+
+    <div class="band-sep" aria-hidden="true">
+      <svg viewBox="0 0 24 16"><path d="M12 0 L15.5 8 L12 16 L8.5 8 Z M3 8 L6 5.5 L6 10.5 Z M21 8 L18 5.5 L18 10.5 Z"/></svg>
+    </div>
+
+    <!-- 2. Interactive Celebrations Explorer & Clickable Calendar -->
+    <section class="band band-events reveal" id="events" data-section="events">
+      <div class="kicker kicker-gold">The Celebrations</div>
+      <h2 class="script-event">Wedding Festivities</h2>
+      <p class="italic-note">Tap or swipe through each celebration</p>
+
+      <div class="event-tabs" role="tablist" aria-label="Wedding Celebrations">
+        <button class="event-tab active" role="tab" aria-selected="true" onclick="selectEvent(0)"><span class="tab-day">19 Feb</span> Lagan</button>
+        <button class="event-tab" role="tab" aria-selected="false" onclick="selectEvent(1)"><span class="tab-day">20 Feb</span> Haldi</button>
+        <button class="event-tab" role="tab" aria-selected="false" onclick="selectEvent(2)"><span class="tab-day">21 Feb</span> Ghurchari</button>
+        <button class="event-tab" role="tab" aria-selected="false" onclick="selectEvent(3)"><span class="tab-day">21 Feb</span> Wedding</button>
+      </div>
+
+      <div class="event-stage-wrap" id="eventSwipeArea">
+        <div class="event-stage" id="eventStage"></div>
+
+        <div class="stage-controls">
+          <button class="stage-arrow" onclick="stepEvent(-1)" aria-label="Previous celebration">&lsaquo;</button>
+          <div class="stage-dots" id="stageDots">
+            <button class="stage-dot active" onclick="selectEvent(0)" aria-label="Lagan Ceremony"></button>
+            <button class="stage-dot" onclick="selectEvent(1)" aria-label="Haldi and Mehendi"></button>
+            <button class="stage-dot" onclick="selectEvent(2)" aria-label="Ghurchari and Baraat"></button>
+            <button class="stage-dot" onclick="selectEvent(3)" aria-label="Wedding Ceremony"></button>
+          </div>
+          <button class="stage-arrow" onclick="stepEvent(1)" aria-label="Next celebration">&rsaquo;</button>
+        </div>
+      </div>
+
+      <!-- Full Schedule Drawer for One-Tap Overview -->
+      <div class="schedule-toggle-wrap">
+        <button class="btn btn-outline" id="btnToggleSchedule" onclick="toggleFullSchedule()">View Full Schedule at a Glance</button>
+      </div>
+      <div class="schedule-drawer" id="scheduleDrawer">
+        <div class="timeline-list">
+          <div class="timeline-item">
+            <div class="tl-date">Friday &bull; 19th February 2027</div>
+            <div class="tl-title">Lagan Ceremony</div>
+            <div class="tl-meta">4:00 PM Onwards &bull; Followed by Dinner</div>
+            <div class="tl-venue">BPM Garden, Mahendragarh, Haryana</div>
+            <a class="tl-map" href="https://maps.app.goo.gl/4LAQsUMy1NfZ6dSM6" target="_blank" rel="noopener">Open Directions &rarr;</a>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-date">Saturday &bull; 20th February 2027</div>
+            <div class="tl-title">Haldi &amp; Mehendi</div>
+            <div class="tl-meta">Haldi: 10:00 AM &bull; Mehendi: 4:00 PM</div>
+            <div class="tl-venue">Khatod, Mahendragarh, Haryana</div>
+            <a class="tl-map" href="https://maps.app.goo.gl/tosyWM1WKopnBTr28" target="_blank" rel="noopener">Open Directions &rarr;</a>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-date">Sunday &bull; 21st February 2027</div>
+            <div class="tl-title">Ghurchari &amp; Baraat</div>
+            <div class="tl-meta">Ghurchari: 4:00 PM &bull; Baraat Departure: 5:00 PM</div>
+            <div class="tl-venue">Departure From Residence — Khatod, Mahendragarh, Haryana</div>
+            <a class="tl-map" href="https://maps.app.goo.gl/tosyWM1WKopnBTr28" target="_blank" rel="noopener">Residence Map Pin &rarr;</a>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-date">Sunday &bull; 21st February 2027</div>
+            <div class="tl-title">Wedding Ceremony</div>
+            <div class="tl-meta">Baraat Welcome: 8:00 PM &bull; Followed by Dinner</div>
+            <div class="tl-venue">The Ashoka Farm &amp; Resort, Sector H6, Gurugram, Haryana</div>
+            <a class="tl-map" href="https://maps.app.goo.gl/caCtP2oHGrr632Yk9" target="_blank" rel="noopener">Open Directions &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Clickable February 2027 Calendar -->
+      <div class="cal-block">
+        <div class="kicker kicker-gold">February 2027</div>
+        <div class="cal-grid" id="febCal"></div>
+        <div class="cal-hint">Tap 19, 20, or 21 to jump to that celebration</div>
+      </div>
+    </section>
+
+    <div class="band-sep" aria-hidden="true">
+      <svg viewBox="0 0 24 16"><path d="M12 0 L15.5 8 L12 16 L8.5 8 Z M3 8 L6 5.5 L6 10.5 Z M21 8 L18 5.5 L18 10.5 Z"/></svg>
+    </div>
+
+    <!-- 3. Real Engagement Photos Band -->
+    <section class="band band-moments reveal" id="moments" data-section="moments">
+      <div class="kicker">A Glimpse of Us</div>
+      <h2 class="script-event" style="margin-bottom:2px;">Our Moments</h2>
+      <p class="italic-note">Tap any photograph to view full screen</p>
+      <div class="photo-bento">
+        <div class="photo-tile wide" onclick="openPhotoModal(0)">
+          <img src="img/gallery_1.jpg" alt="Amit and Pragati Walking Together" loading="lazy" />
+        </div>
+        <div class="photo-tile" onclick="openPhotoModal(1)">
+          <img src="img/gallery_2.jpg" alt="Amit and Pragati Engagement Portrait" loading="lazy" />
+        </div>
+        <div class="photo-tile" onclick="openPhotoModal(2)">
+          <img src="img/gallery_3.jpg" alt="Amit and Pragati Candid Moment" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <div class="band-sep" aria-hidden="true">
+      <svg viewBox="0 0 24 16"><path d="M12 0 L15.5 8 L12 16 L8.5 8 Z M3 8 L6 5.5 L6 10.5 Z M21 8 L18 5.5 L18 10.5 Z"/></svg>
+    </div>
+
+    <!-- 4. Monogram, Seamless Live RSVP & Family Contacts Band -->
+    <section class="band band-rsvp reveal" id="rsvp" data-section="rsvp">
+      <img class="crest-img" src="img/monogram_ap.jpg" alt="A and P Floral Wedding Monogram" />
+      <h2 class="script-event" style="margin-top:0;">Amit &amp; Pragati</h2>
+      <div class="hashtag">#AmitWedsPragati</div>
+
+      <div class="divider"><span></span></div>
+      <div class="kicker kicker-gold">Kindly Respond &bull; R. S. V. P.</div>
+      <p class="italic-note" style="font-size:18px;">Please let us know which celebrations you will join</p>
+
+      <form class="rsvp-form" id="rsvpForm" onsubmit="submitRSVP(event)">
+        <div class="form-two-col">
+          <div class="form-row">
+            <label class="form-label" for="rsvpName">Your Full Name *</label>
+            <input class="form-input" id="rsvpName" type="text" required placeholder="e.g., Rahul Sharma" />
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="rsvpPhone">Phone Number</label>
+            <input class="form-input" id="rsvpPhone" type="tel" placeholder="10-digit mobile" />
+          </div>
+        </div>
+
+        <div class="form-two-col">
+          <div class="form-row">
+            <label class="form-label">Attendance</label>
+            <div class="pill-group">
+              <label class="pill-opt"><input type="radio" name="rsvpStatus" value="Joyfully Attending" checked onchange="toggleEventsSection()" /> Joyfully Attending</label>
+              <label class="pill-opt"><input type="radio" name="rsvpStatus" value="Unable to Attend" onchange="toggleEventsSection()" /> Regretfully Unable</label>
+            </div>
+          </div>
+          <div class="form-row" id="guestsWrap">
+            <label class="form-label" for="rsvpGuests">Number of Guests</label>
+            <select class="form-select" id="rsvpGuests">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5 Guests</option>
+              <option value="6+">6+ Guests</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row" id="eventsWrap">
+          <label class="form-label">Celebrations Attending</label>
+          <div class="pill-group">
+            <label class="pill-opt"><input type="checkbox" name="rsvpEvents" value="Lagan (19 Feb)" checked /> Lagan (19 Feb)</label>
+            <label class="pill-opt"><input type="checkbox" name="rsvpEvents" value="Haldi & Mehendi (20 Feb)" checked /> Haldi &amp; Mehendi (20 Feb)</label>
+            <label class="pill-opt"><input type="checkbox" name="rsvpEvents" value="Ghurchari & Baraat (21 Feb)" checked /> Ghurchari &amp; Baraat (21 Feb)</label>
+            <label class="pill-opt"><input type="checkbox" name="rsvpEvents" value="Wedding (21 Feb)" checked /> Wedding (21 Feb)</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="rsvpMsg">Blessings or Message (Optional)</label>
+          <textarea class="form-textarea" id="rsvpMsg" rows="2" placeholder="Warm wishes for Amit &amp; Pragati..."></textarea>
+        </div>
+
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn btn-gold" id="rsvpSubmitBtn" type="submit">Confirm RSVP</button>
+        </div>
+      </form>
+
+      <div class="rsvp-status-msg" id="rsvpConfirmation">
+        <div class="script-sub" style="font-size:38px;">Thank You!</div>
+        <p class="italic-note" id="rsvpConfirmText" style="margin:6px 0 16px;"></p>
+        <div class="btn-row">
+          <a class="btn btn-gold" id="rsvpWaBtn" href="#" target="_blank" rel="noopener">Also Send Wishes on WhatsApp</a>
+          <button class="btn btn-outline" type="button" onclick="resetRSVP()">Edit Response</button>
+        </div>
+      </div>
+
+      <div class="kicker" style="margin-bottom:4px;">Or Contact Family Directly</div>
+
+      <div class="rsvp-grid">
+        <div class="rsvp-person">
+          <div class="rsvp-name">Praveen Yadav</div>
+          <div class="rsvp-phone">+91 94660 41669</div>
+          <div class="btn-row">
+            <a class="btn btn-gold" style="padding:8px 14px;font-size:9.5px;" href="https://wa.me/919466041669?text=Warm%20wishes%20for%20Amit%20%26%20Pragati!%20We%20will%20gladly%20join%20the%20celebrations." target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-outline" style="padding:8px 14px;font-size:9.5px;" href="tel:+919466041669">Call</a>
+          </div>
+        </div>
+        <div class="rsvp-person">
+          <div class="rsvp-name">Vineet Yadav</div>
+          <div class="rsvp-phone">+91 80530 81835</div>
+          <div class="btn-row">
+            <a class="btn btn-gold" style="padding:8px 14px;font-size:9.5px;" href="https://wa.me/918053081835?text=Warm%20wishes%20for%20Amit%20%26%20Pragati!%20We%20will%20gladly%20join%20the%20celebrations." target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-outline" style="padding:8px 14px;font-size:9.5px;" href="tel:+918053081835">Call</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-sign">We warmly await your gracious presence &amp; heartfelt blessings</p>
+      <p class="parents" style="font-size:20px;margin-top:6px;">Smt. Rajmesh Devi &amp; Sh. Praveen Yadav</p>
+      <p class="kicker" style="margin-top:10px;">Mahendragarh &bull; Gurugram</p>
+    </section>
+  </main>
+
+  <!-- Floating Glassmorphic Bottom Nav Pill -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Invitation Sections">
+    <a class="nav-pill active" href="#home" data-nav="home">Home</a>
+    <a class="nav-pill" href="#events" data-nav="events">Events</a>
+    <a class="nav-pill" href="#moments" data-nav="moments">Moments</a>
+    <a class="nav-pill" href="#rsvp" data-nav="rsvp">RSVP</a>
+  </nav>
+
+  <!-- Upgraded Photo Lightbox Modal with Prev/Next & Swipe -->
+  <div class="photo-modal" id="photoModal" onclick="if(event.target===this) closePhotoModal()">
+    <div class="photo-modal-inner" id="photoModalInner">
+      <button class="modal-close" onclick="closePhotoModal()" aria-label="Close photo">&times;</button>
+      <img id="photoModalImg" src="" alt="Amit and Pragati Engagement Photo" />
+      <div class="modal-nav-bar">
+        <button class="modal-nav-btn" onclick="stepPhoto(-1)">&lsaquo; Prev</button>
+        <span class="modal-counter" id="photoCounter">1 / 3</span>
+        <button class="modal-nav-btn" onclick="stepPhoto(1)">Next &rsaquo;</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. Background Wedding Music & Envelope Opening Gate
+    // -----------------------------------------------------------------------
+    const TRACKS = [
+      { label: 'Kudmayi', src: 'music_kudmayi.m4a' },
+      { label: 'Din Shagna Da', src: 'music_din_shagna_da.m4a' },
+    ];
+    let trackIdx = 0;
+    const bgAudio = document.getElementById('bgMusic');
+
+    function updateMusicUI() {
+      const btnT = document.getElementById('btnToggleMusic');
+      const btnS = document.getElementById('btnSwitchTrack');
+      const playing = !bgAudio.paused;
+      btnT.textContent = playing ? '♪ Pause' : '♪ Play';
+      btnT.classList.toggle('active', playing);
+      btnS.textContent = TRACKS[trackIdx].label + ' ⇄';
+    }
+
+    function toggleMusic() {
+      if (bgAudio.paused) {
+        bgAudio.play().then(updateMusicUI).catch(() => {});
+      } else {
+        bgAudio.pause();
+        updateMusicUI();
+      }
+    }
+
+    function switchTrack() {
+      const wasPlaying = !bgAudio.paused;
+      trackIdx = (trackIdx + 1) % TRACKS.length;
+      bgAudio.src = TRACKS[trackIdx].src;
+      if (wasPlaying) {
+        bgAudio.play().then(updateMusicUI).catch(() => {});
+      } else {
+        updateMusicUI();
+      }
+    }
+
+    function openEnvelope() {
+      const box = document.getElementById('envBox');
+      const gate = document.getElementById('envelopeGate');
+      box.classList.add('unfolding');
+      bgAudio.volume = 0.85;
+      bgAudio.play().then(updateMusicUI).catch(() => {});
+      setTimeout(() => {
+        gate.classList.add('opened');
+        document.getElementById('bottomNav').classList.add('ready');
+      }, 720);
+    }
+    updateMusicUI();
+
+    // -----------------------------------------------------------------------
+    // 2. Interactive Tabbed & Swipeable Celebrations Explorer
+    // -----------------------------------------------------------------------
+    const EVENTS = [
+      {
+        calDay: 19,
+        kicker: 'Celebration I',
+        kickerGold: false,
+        title: 'Lagan Ceremony',
+        note: 'An Auspicious Celebration of Union & Blessings',
+        date: 'FRIDAY • 19TH FEBRUARY 2027',
+        time: '4:00 PM Onwards &nbsp;•&nbsp; Followed by Dinner',
+        venueLabel: 'Venue',
+        venueName: 'BPM Garden',
+        venueCity: 'Mahendragarh, Haryana',
+        mapUrl: 'https://maps.app.goo.gl/4LAQsUMy1NfZ6dSM6',
+        mapLabel: 'Open in Google Maps',
+        visualHtml: '<img class="motif-seamless motif-kalash" src="img/motif_kalash.jpg" alt="Auspicious Brass Kalash and Lotus Watercolor" />',
+      },
+      {
+        calDay: 20,
+        kicker: 'Celebration II',
+        kickerGold: false,
+        title: 'Haldi & Mehendi',
+        note: 'Hues of Turmeric, Henna & Joyful Beginnings',
+        date: 'SATURDAY • 20TH FEBRUARY 2027',
+        time: 'Haldi: 10:00 AM &nbsp;•&nbsp; Mehendi: 4:00 PM',
+        venueLabel: 'Venue',
+        venueName: 'Khatod, Mahendragarh',
+        venueCity: 'Haryana',
+        mapUrl: 'https://maps.app.goo.gl/tosyWM1WKopnBTr28',
+        mapLabel: 'Open in Google Maps',
+        visualHtml: '<img class="motif-seamless motif-urli" src="img/motif_urli.jpg" alt="Brass Urli with Marigolds and Henna Sprigs Watercolor" />',
+      },
+      {
+        calDay: 21,
+        kicker: 'The Royal Procession',
+        kickerGold: true,
+        title: 'Ghurchari & Baraat',
+        note: 'With Dhol, Joy & Blessings — Baraat Prasthan',
+        date: 'SUNDAY • 21ST FEBRUARY 2027',
+        time: 'Ghurchari: 4:00 PM &nbsp;•&nbsp; Baraat Departure: 5:00 PM',
+        venueLabel: 'Departure From Residence',
+        venueName: 'Khatod, Mahendragarh',
+        venueCity: 'Haryana',
+        mapUrl: 'https://maps.app.goo.gl/tosyWM1WKopnBTr28',
+        mapLabel: 'Residence Map Pin',
+        visualHtml: '<img class="motif-seamless motif-ghodi" src="img/motif_ghodi.jpg" alt="Royal Ghurchari and Baraat Illustration" />',
+      },
+      {
+        calDay: 21,
+        kicker: 'The Grand Celebration',
+        kickerGold: true,
+        title: 'Wedding Ceremony',
+        note: 'Two Souls, One Beautiful Forever',
+        date: 'SUNDAY • 21ST FEBRUARY 2027',
+        time: 'Baraat Welcome: 8:00 PM &nbsp;•&nbsp; Followed by Dinner',
+        venueLabel: 'Venue',
+        venueName: 'The Ashoka Farm & Resort',
+        venueCity: 'Sector H6, Gurugram, Haryana',
+        mapUrl: 'https://maps.app.goo.gl/caCtP2oHGrr632Yk9',
+        mapLabel: 'Open in Google Maps',
+        visualHtml: '<div class="cameo" style="margin:8px auto 12px;"><img src="img/couple_wedding.jpg" alt="Wedding Ceremony Varmala Watercolor Portrait" /></div>',
+      },
+    ];
+
+    let activeEventIdx = 0;
+
+    function renderEventMarkup(ev) {
+      return `
+        <div class="stage-visual">${ev.visualHtml}</div>
+        <div class="kicker ${ev.kickerGold ? 'kicker-gold' : ''}">${ev.kicker}</div>
+        <h3 class="script-event">${ev.title}</h3>
+        <p class="italic-note">${ev.note}</p>
+        <div class="divider"><span></span></div>
+        <div class="event-date">${ev.date}</div>
+        <div class="event-time">${ev.time}</div>
+        <div class="kicker">${ev.venueLabel}</div>
+        <div class="venue-name">${ev.venueName}</div>
+        <div class="venue-city">${ev.venueCity}</div>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="${ev.mapUrl}" target="_blank" rel="noopener">${ev.mapLabel}</a>
+        </div>
+      `;
+    }
+
+    function syncCalendarHighlight(calDay) {
+      document.querySelectorAll('.cal-day.hi').forEach(el => {
+        el.classList.toggle('cal-active', Number(el.dataset.day) === calDay);
+      });
+    }
+
+    function selectEvent(idx, instant = false) {
+      activeEventIdx = (idx + EVENTS.length) % EVENTS.length;
+      const ev = EVENTS[activeEventIdx];
+      const stage = document.getElementById('eventStage');
+
+      document.querySelectorAll('.event-tab').forEach((tab, i) => {
+        const isAct = i === activeEventIdx;
+        tab.classList.toggle('active', isAct);
+        tab.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+      document.querySelectorAll('.stage-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === activeEventIdx);
+      });
+      syncCalendarHighlight(ev.calDay);
+
+      if (instant) {
+        stage.innerHTML = renderEventMarkup(ev);
+        return;
+      }
+      stage.classList.add('switching');
+      setTimeout(() => {
+        stage.innerHTML = renderEventMarkup(ev);
+        stage.classList.remove('switching');
+      }, 190);
+    }
+
+    function stepEvent(delta) {
+      selectEvent(activeEventIdx + delta);
+    }
+
+    // Touch swipe on Celebrations Explorer
+    (function enableEventSwipe() {
+      const area = document.getElementById('eventSwipeArea');
+      let sx = 0, sy = 0;
+      area.addEventListener('touchstart', (e) => {
+        sx = e.changedTouches[0].clientX;
+        sy = e.changedTouches[0].clientY;
+      }, { passive: true });
+      area.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          stepEvent(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    })();
+
+    function toggleFullSchedule() {
+      const drawer = document.getElementById('scheduleDrawer');
+      const btn = document.getElementById('btnToggleSchedule');
+      const opening = !drawer.classList.contains('open');
+      drawer.classList.toggle('open', opening);
+      btn.textContent = opening ? 'Hide Full Schedule' : 'View Full Schedule at a Glance';
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. Clickable February 2027 Calendar
+    // -----------------------------------------------------------------------
+    (function buildCalendar() {
+      const el = document.getElementById('febCal');
+      ['S','M','T','W','T','F','S'].forEach(d => {
+        const h = document.createElement('div');
+        h.className = 'cal-hdr';
+        h.textContent = d;
+        el.appendChild(h);
+      });
+      el.appendChild(document.createElement('div')); // Mon Feb 1, 2027
+      for (let day = 1; day <= 28; day++) {
+        const cell = document.createElement('div');
+        const isEvent = day === 19 || day === 20 || day === 21;
+        cell.className = 'cal-day' + (day === 21 ? ' hi hi-main' : (isEvent ? ' hi' : ''));
+        cell.textContent = day;
+        if (isEvent) {
+          cell.dataset.day = String(day);
+          cell.setAttribute('role', 'button');
+          cell.setAttribute('title', 'Jump to Feb ' + day + ' celebration');
+          cell.addEventListener('click', () => {
+            const targetIdx = day === 19 ? 0 : (day === 20 ? 1 : 3);
+            selectEvent(targetIdx);
+            document.getElementById('events').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+        el.appendChild(cell);
+      }
+    })();
+
+    // Initialize Celebrations Explorer on Event 0 (Lagan)
+    selectEvent(0, true);
+
+    // -----------------------------------------------------------------------
+    // 4. Upgraded Real Engagement Photo Lightbox (Prev / Next / Swipe / Keys)
+    // -----------------------------------------------------------------------
+    const GALLERY = [
+      { src: 'img/gallery_1.jpg', alt: 'Amit and Pragati Walking Together' },
+      { src: 'img/gallery_2.jpg', alt: 'Amit and Pragati Engagement Portrait' },
+      { src: 'img/gallery_3.jpg', alt: 'Amit and Pragati Candid Moment' },
+    ];
+    let photoIdx = 0;
+
+    function updatePhotoModal() {
+      const img = document.getElementById('photoModalImg');
+      img.src = GALLERY[photoIdx].src;
+      img.alt = GALLERY[photoIdx].alt;
+      document.getElementById('photoCounter').textContent = (photoIdx + 1) + ' / ' + GALLERY.length;
+    }
+    function openPhotoModal(idx) {
+      photoIdx = idx;
+      updatePhotoModal();
+      document.getElementById('photoModal').classList.add('open');
+    }
+    function closePhotoModal() {
+      document.getElementById('photoModal').classList.remove('open');
+    }
+    function stepPhoto(delta) {
+      photoIdx = (photoIdx + delta + GALLERY.length) % GALLERY.length;
+      updatePhotoModal();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modalOpen = document.getElementById('photoModal').classList.contains('open');
+      if (e.key === 'Escape' && modalOpen) closePhotoModal();
+      if (e.key === 'ArrowRight' && modalOpen) stepPhoto(1);
+      if (e.key === 'ArrowLeft' && modalOpen) stepPhoto(-1);
+    });
+
+    (function enablePhotoSwipe() {
+      const inner = document.getElementById('photoModalInner');
+      let sx = 0;
+      inner.addEventListener('touchstart', (e) => { sx = e.changedTouches[0].clientX; }, { passive: true });
+      inner.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 40) stepPhoto(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    })();
+
+    // -----------------------------------------------------------------------
+    // 5. Scroll Progress Hairline, Scroll-Spy Nav Pill & Reveal Choreography
+    // -----------------------------------------------------------------------
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = pct.toFixed(2) + '%';
+    }, { passive: true });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const navSpyObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const sec = entry.target.dataset.section;
+          document.querySelectorAll('.nav-pill').forEach(pill => {
+            pill.classList.toggle('active', pill.dataset.nav === sec);
+          });
+        }
+      });
+    }, { rootMargin: '-32% 0px -48% 0px', threshold: 0.05 });
+    document.querySelectorAll('[data-section]').forEach(el => navSpyObserver.observe(el));
+
+    // -----------------------------------------------------------------------
+    // 6. Live Google Sheets RSVP + Champagne-Gold Celebration Burst
+    // -----------------------------------------------------------------------
+    const RSVP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx0qG6eGVMP12dgQIpnvqcrz-TQxDsd93fD4TPV6NtpdkVOqtOw_280yALK42xkrA-NKQ/exec';
+    const RSVP_WA_PRIMARY = '919466041669'; // Praveen Yadav
+
+    function toggleEventsSection() {
+      const attending = document.querySelector('input[name="rsvpStatus"]:checked').value === 'Joyfully Attending';
+      document.getElementById('guestsWrap').style.display = attending ? '' : 'none';
+      document.getElementById('eventsWrap').style.display = attending ? '' : 'none';
+    }
+
+    async function submitRSVP(ev) {
+      ev.preventDefault();
+      const btn = document.getElementById('rsvpSubmitBtn');
+      const name = document.getElementById('rsvpName').value.trim();
+      const phone = document.getElementById('rsvpPhone').value.trim();
+      const status = document.querySelector('input[name="rsvpStatus"]:checked').value;
+      const attending = status === 'Joyfully Attending';
+      const guests = attending ? document.getElementById('rsvpGuests').value : '0';
+      const events = attending
+        ? Array.from(document.querySelectorAll('input[name="rsvpEvents"]:checked')).map(c => c.value).join(', ')
+        : 'None';
+      const message = document.getElementById('rsvpMsg').value.trim();
+
+      const waLines = [
+        'Namaste! RSVP for Amit & Pragati\'s Wedding (#AmitWedsPragati)',
+        'Name: ' + name,
+        phone ? ('Phone: ' + phone) : null,
+        'Response: ' + status,
+        attending ? ('Guests: ' + guests) : null,
+        attending && events ? ('Events: ' + events) : null,
+        message ? ('Wishes: ' + message) : null,
+      ].filter(Boolean).join('\n');
+      const waUrl = 'https://wa.me/' + RSVP_WA_PRIMARY + '?text=' + encodeURIComponent(waLines);
+
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+
+      let savedToSheet = false;
+      if (RSVP_SCRIPT_URL) {
+        try {
+          await fetch(RSVP_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name, phone, status, guests, events, message }),
+          });
+          savedToSheet = true;
+        } catch (err) {
+          savedToSheet = false;
+        }
+      }
+
+      document.getElementById('rsvpForm').style.display = 'none';
+      const conf = document.getElementById('rsvpConfirmation');
+      const confTxt = document.getElementById('rsvpConfirmText');
+      const waBtn = document.getElementById('rsvpWaBtn');
+      waBtn.href = waUrl;
+
+      if (savedToSheet) {
+        confTxt.textContent = 'Dearest ' + name + ', your RSVP has been recorded. We look forward to celebrating with you!';
+        waBtn.textContent = 'Also Send Wishes on WhatsApp';
+      } else {
+        confTxt.textContent = 'Dearest ' + name + ', tap below to send your pre-filled RSVP message on WhatsApp to confirm with the family!';
+        waBtn.textContent = 'Send RSVP on WhatsApp';
+        window.open(waUrl, '_blank', 'noopener');
+      }
+      conf.classList.add('show');
+      if (window.triggerCelebrationBurst) window.triggerCelebrationBurst();
+      btn.disabled = false;
+      btn.textContent = 'Confirm RSVP';
+    }
+
+    function resetRSVP() {
+      document.getElementById('rsvpConfirmation').classList.remove('show');
+      document.getElementById('rsvpForm').style.display = '';
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. Live Countdown (21 Feb 2027, 8:00 PM IST) & Multi-Event .ics Export
+    // -----------------------------------------------------------------------
+    const targetMs = new Date('2027-02-21T20:00:00+05:30').getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetMs - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-days').textContent = d;
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function downloadICS() {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//AmitWedsPragati//Wedding Invitation//EN',
+        'BEGIN:VEVENT',
+        'SUMMARY:Lagan Ceremony — Amit & Pragati',
+        'DTSTART:20270219T103000Z',
+        'DTEND:20270219T163000Z',
+        'LOCATION:BPM Garden, Mahendragarh, Haryana (https://maps.app.goo.gl/4LAQsUMy1NfZ6dSM6)',
+        'END:VEVENT',
+        'BEGIN:VEVENT',
+        'SUMMARY:Haldi & Mehendi — Amit & Pragati',
+        'DTSTART:20270220T043000Z',
+        'DTEND:20270220T143000Z',
+        'LOCATION:Khatod, Mahendragarh, Haryana (https://maps.app.goo.gl/tosyWM1WKopnBTr28)',
+        'END:VEVENT',
+        'BEGIN:VEVENT',
+        'SUMMARY:Ghurchari, Baraat & Wedding Ceremony — Amit & Pragati',
+        'DESCRIPTION:Ghurchari 4:00 PM & Baraat Departure 5:00 PM from Khatod, Mahendragarh. Baraat Welcome 8:00 PM followed by Dinner at The Ashoka Farm & Resort, Gurugram.',
+        'DTSTART:20270221T103000Z',
+        'DTEND:20270221T183000Z',
+        'LOCATION:The Ashoka Farm & Resort, Sector H6, Gurugram, Haryana (https://maps.app.goo.gl/caCtP2oHGrr632Yk9)',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Amit_and_Pragati_Wedding_Feb2027.ics';
+      a.click();
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. Ambient Drifting Petals + Celebratory Gold-Petal RSVP Burst
+    // -----------------------------------------------------------------------
+    (function startPetals() {
+      const c = document.getElementById('petals-canvas');
+      const ctx = c.getContext('2d');
+      let W = c.width = window.innerWidth;
+      let H = c.height = window.innerHeight;
+      window.addEventListener('resize', () => { W = c.width = window.innerWidth; H = c.height = window.innerHeight; });
+      const cols = ['rgba(236,184,192,0.32)', 'rgba(222,162,172,0.26)', 'rgba(230,200,133,0.26)'];
+      const petals = Array.from({ length: 16 }, (_, i) => ({
+        x: Math.random() * W, y: Math.random() * H,
+        r: 4.5 + Math.random() * 6.5, vy: 0.32 + Math.random() * 0.50,
+        vx: -0.22 + Math.random() * 0.44, ph: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2, vrot: -0.014 + Math.random() * 0.028,
+        col: cols[i % cols.length],
+      }));
+      const burst = [];
+      const burstCols = ['#d4ab55', '#e6c885', '#e8b3bc', '#c3984b', '#f2cfd5'];
+
+      window.triggerCelebrationBurst = function () {
+        const cx = W * 0.5;
+        const cy = H * 0.55;
+        for (let i = 0; i < 65; i++) {
+          const ang = -Math.PI + Math.random() * Math.PI * 2;
+          const spd = 2.6 + Math.random() * 6.8;
+          burst.push({
+            x: cx + (Math.random() - 0.5) * 80,
+            y: cy + (Math.random() - 0.5) * 40,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 3.6,
+            r: 4 + Math.random() * 5.5,
+            rot: Math.random() * Math.PI * 2,
+            vrot: -0.12 + Math.random() * 0.24,
+            life: 1.0,
+            col: burstCols[i % burstCols.length],
+          });
+        }
+      };
+
+      function frame(t) {
+        ctx.clearRect(0, 0, W, H);
+        petals.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(t * 0.001 + p.ph) * 0.34;
+          p.rot += p.vrot;
+          if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
+          if (p.x > W + 20) p.x = -20;
+          if (p.x < -20) p.x = W + 20;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.col;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r, p.r * 0.56, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        for (let i = burst.length - 1; i >= 0; i--) {
+          const b = burst[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.14;
+          b.vx *= 0.985;
+          b.rot += b.vrot;
+          b.life -= 0.013;
+          if (b.life <= 0) {
+            burst.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, b.life);
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.rot);
+          ctx.fillStyle = b.col;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, b.r, b.r * 0.52, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
